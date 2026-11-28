@@ -27,8 +27,8 @@ We used interactive maps to examine how real gasoline prices (dollars per gallon
 
 ```{r}
 #| label: fig-interactive-state-maps
-#| fig-cap: >
-#|   Monthly real regular gasoline prices and unemployment rates across the contiguous United States
+#| fig-cap: |
+#|   Monthly real regular gasoline prices and unemployment ratesacross the contiguous United States
 #|   November 2024–September 2026.
 
 #All unique months (chronologically)
