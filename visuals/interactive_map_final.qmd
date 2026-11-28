@@ -26,7 +26,9 @@ We used interactive maps to examine how real gasoline prices (dollars per gallon
 
 ```{r}
 #| label: fig-interactive-state-maps
-#| fig-cap: "Monthly real regular gasoline prices and unemployment rates across the contiguous United States, November 2024–September 2026."
+#| fig-cap: >
+#|   Monthly real regular gasoline prices and unemployment rates across the contiguous United States
+#|   November 2024–September 2026.
 
 # Identify all available months in chronological order.
 unique_months <- sort(unique(full_data_with_state$month))
@@ -199,11 +201,11 @@ combined$x$layout$annotations <- list(
 combined
 ```
 
-Across the country, states with higher gasoline prices also tended to have higher unemployment rates. This positive relationship appeared throughout the period we examined, although the strength of the relationship varied across states and months. The pattern was particularly noticeable along the West Coast, where California, Oregon, and Washington consistently had some of the highest gasoline prices and relatively high unemployment. Over the full period, these three states averaged approximately $4.68 per gallon and 5.1% unemployment, compared with national averages of approximately $3.46 per gallon and 3.9% unemployment. California stood out in particular, averaging approximately $5.11 per gallon and 5.4% unemployment, the highest averages among the states for both measures.
+Across the country, states with higher gasoline prices also tended to have higher unemployment rates. This positive relationship appeared throughout the period we examined, although the strength of the relationship varied across states and months. The pattern was particularly noticeable along the West Coast, where California, Oregon, and Washington consistently had some of the highest gasoline prices and relatively high unemployment. Over the full period, these three states averaged approximately \$4.68 per gallon and 5.1% unemployment, compared with national averages of approximately \$3.46 per gallon and 3.9% unemployment. California stood out in particular, averaging approximately \$5.11 per gallon and 5.4% unemployment, the highest averages among the states for both measures.
 
 Gasoline prices in the West also appeared to fluctuate more over time, particularly across the Mountain states. In contrast, the Midwest generally had the lowest unemployment of any region, averaging around 3.6%, with relatively little variation throughout the period. The East Coast fell somewhere in between, although the Northeast generally experienced higher gasoline prices and unemployment than parts of the Southeast.
 
-An important finding is that gasoline prices and unemployment did not always move together over time. For example, average real gasoline prices increased by approximately 52% between February and May 2026, rising from roughly $2.94 to $4.46 per gallon, while unemployment remained relatively stable between 4.0% and 4.1%. This suggests that although states with higher gasoline prices often had higher unemployment, changes in gasoline prices did not necessarily correspond to changes in unemployment.
+An important finding is that gasoline prices and unemployment did not always move together over time. For example, average real gasoline prices increased by approximately 52% between February and May 2026, rising from roughly \$2.94 to \$4.46 per gallon, while unemployment remained relatively stable between 4.0% and 4.1%. This suggests that although states with higher gasoline prices often had higher unemployment, changes in gasoline prices did not necessarily correspond to changes in unemployment.
 
 Overall, the maps reveal substantial regional differences in gasoline prices and unemployment across the United States. However, they also suggest that unemployment is influenced by economic and geographic factors beyond gasoline prices alone.
 
