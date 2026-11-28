@@ -3,7 +3,7 @@ project:
   output-dir: docs
   render:
     - index.qmd
-    - visuals/map_zhi.qmd
+    - visuals/interactive_map_final.qmd
     - visuals/summary_table.qmd
     - visuals/scatter_regression.qmd
 # Can customize this section with options from the following page:
