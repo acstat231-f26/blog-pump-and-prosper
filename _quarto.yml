@@ -15,7 +15,7 @@ website:
     left:
       - text: "Gasoline Prices"
         menu:
-          - href: visuals/map_zhi.qmd
+          - href: visuals/interactive_map_final.qmd
             text: "Interactive Maps"
           - href: visuals/summary_table.qmd
             text: "Regional Comparisons"

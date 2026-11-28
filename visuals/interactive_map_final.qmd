@@ -1,4 +1,3 @@
-
 ---
 title: "Gasoline Prices and Unemployment Across States"
 format: html
