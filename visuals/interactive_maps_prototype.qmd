@@ -33,7 +33,6 @@ library(tidyverse)
 When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
 
 ```{r}
-
 #Reading Data
 full_data_with_state <- readRDS("../data/full_data_for_interactive_map.rds")
 
