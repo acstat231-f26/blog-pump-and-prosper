@@ -1,14 +1,6 @@
----
-title: "Changes in Real Gasoline Prices"
-format: html
-execute:
-  echo: false
-  message: false
-  warning: false
----
-
 ```{r}
-#| label: setup
+#| label: setup-table
+#| include: false
 
 library(tidyverse)
 library(DT)
@@ -16,7 +8,7 @@ library(DT)
 # Import the prepared comparison dataset.
 # Factors allow DT to generate categorical dropdown filters.
 comparison <- read_csv(
-  "../data/gas_price_comparisons.csv",
+  "data/gas_price_comparisons.csv",
   col_types = cols(
     State = col_factor(),
     Region = col_factor(),
@@ -26,7 +18,7 @@ comparison <- read_csv(
 )
 ```
 
-## National and regional trends
+### National and regional trends
 
 To examine the geographical impact of the 2026 gasoline price crisis, we compare monthly average prices for regular gasoline across all 50 states between January and September 2026. We focus on this period because it encompasses the most substantial nationwide price increases observed in our dataset. All prices are expressed in September 2026 dollars per gallon, accounting for changes in the national consumer price index.
 
@@ -65,13 +57,13 @@ The gasoline price crisis of 2026 has affected the entire country. Between Janua
 
 Notably, the Northeast experienced both the smallest and most uniform price increases, exhibiting the lowest regional mean and the smallest standard deviation of just 3.26 percentage points. No Northeastern state ranked among the ten largest price increases nationwide. Conversely, the West exhibited considerable variation, with a standard deviation of 15.56 percentage points, nearly five times that of the Northeast. The region contained the states with both the largest and smallest price increases, with six Western states ranking among the ten largest increases nationwide.
 
-## Explaining regional differences
+### Explaining regional differences
 
 The Northeast's relatively uniform and moderate price increases may be attributable to several factors, including the geographical compactness of the region and the potential interconnectedness of its gasoline supply chains. Regional supply disruptions elsewhere may also have played a role. According to the [U.S. Energy Information Administration (2026)](https://www.eia.gov/todayinenergy/detail.php?id=67706), refinery outages and maintenance in Illinois, Indiana, and Colorado contributed to elevated gasoline prices in the Midwest and Rocky Mountain regions during the spring of 2026.
 
 Additionally, the Northeast entered 2026 with a relatively elevated average real gasoline price of $3.01 per gallon, compared to $2.72 in the Midwest and $2.71 in the South. Consequently, equivalent absolute price increases would translate into smaller percentage increases. While these factors may collectively help explain the observed regional differences, our analysis cannot establish a causal relationship.
 
-## Explore the data
+### Explore the data
 
 The interactive table below allows readers to investigate real gasoline price changes across different states, regions, and time periods, extending beyond our analysis of 2026.
 
@@ -122,7 +114,7 @@ datatable(
   )
 ```
 
-## Limitations
+### Limitations of the regional comparisons
 
 January 2026 coincided with the lowest nationwide average real gasoline price observed in our dataset. Consequently, the magnitude of the reported increases is sensitive to our choice of starting month. Nevertheless, January provides a natural starting point for examining price changes during 2026.
 
@@ -130,4 +122,4 @@ Within the broader dataset, October 2025 is excluded because CPI data are unavai
 
 Our inflation adjustment uses the national consumer price index rather than state-specific measures of consumer inflation. Moreover, our regional averages weight each state equally and therefore should not be interpreted as the average price increase experienced by individual consumers.
 
-Finally, our analysis describes changes between selected endpoints rather than fluctuations throughout the intervening period. 
+Finally, our analysis describes changes between selected endpoints rather than fluctuations throughout the intervening period.

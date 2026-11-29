@@ -1,15 +1,6 @@
-
----
-title: "Gasoline Prices and Unemployment Across States"
-format: html
-execute:
-  echo: false
-  message: false
-  warning: false
----
-
 ```{r}
-#| label: setup
+#| label: setup-map
+#| include: false
 
 library(tidyverse)
 library(sf)
@@ -18,17 +9,17 @@ library(ggplot2)
 
 # Read the prepared dataset containing state-level gasoline prices,
 # unemployment rates, and geographic information.
-full_data_with_state <- readRDS("../data/full_data_for_interactive_map.rds")
+full_data_with_state <- readRDS("data/full_data_for_interactive_map.rds")
 ```
-
-## Gasoline prices and unemployment across states
 
 We used interactive maps to examine how real gasoline prices (dollars per gallon, adjusted for inflation) and unemployment rates (percent) varied across the contiguous United States from November 2024 to September 2026. The two maps display these variables side by side for each month, allowing us to compare differences between states and observe how regional patterns changed over time. We also used a consistent color scale across all months, ensuring that changes in color represent actual changes in gasoline prices and unemployment rather than changes in the scale itself. Readers can use the slider to explore these patterns over time and hover over individual states to view their values.
 
 ```{r}
 #| label: fig-interactive-state-maps
+#| eval: true
+#| cache: false
 #| fig-cap: |
-#|   Monthly real regular gasoline prices and unemployment ratesacross the contiguous United States
+#|   Monthly real regular gasoline prices and unemployment rates across the contiguous United States
 #|   November 2024–September 2026.
 
 #All unique months (chronologically)
@@ -168,8 +159,8 @@ Importantly, the positive relationship observed across states in individual mont
 
 Taken together, the maps reveal substantial regional differences in gasoline prices and unemployment across the United States, as well as an important distinction between differences across states and changes within states over time. Although states with higher gasoline prices generally tended to have higher unemployment, changes in gasoline prices did not necessarily correspond to changes in unemployment. This suggests that unemployment is influenced by economic and geographic factors beyond gasoline prices alone.
 
-## Limitations
+### Limitations of the maps
 
 Our analysis has two main limitations. First, although we observed a positive relationship between gasoline prices and unemployment across states, gasoline prices are not the only factor that may explain differences in unemployment. Other characteristics, such as population density, urbanization, and regional economic conditions, may also play an important role. For example, states such as California, New York, Massachusetts, and Michigan generally exhibited higher unemployment than some of their neighboring states, even when gasoline prices were relatively similar. This suggests that differences in urbanization and other regional characteristics may help explain unemployment patterns beyond what gasoline prices alone can account for. Consequently, the observed relationship should not be interpreted as evidence that higher gasoline prices cause higher unemployment.
 
-Second, our analysis is limited in both geographic and temporal scope, focusing only on the contiguous United States from November 2024 through September 2026. The exclusion of Alaska and Hawaii means that our findings cannot necessarily be generalized to all 50 states, while the relatively short observation period may not capture longer-term relationships between gasoline prices and unemployment. Additionally, although the maps help identify potential associations between the two variables, visual comparisons alone cannot quantify the strength of this relationship. We explore the relationship between unemployment and gasoline affordability more directly in the following analysis.
+Second, our analysis is limited in both geographic and temporal scope, focusing only on the contiguous United States from November 2024 through September 2026. The exclusion of Alaska and Hawaii means that our findings cannot necessarily be generalized to all 50 states, while the relatively short observation period may not capture longer-term relationships between gasoline prices and unemployment. Additionally, although the maps help identify potential associations between the two variables, visual comparisons alone cannot quantify the strength of this relationship. We explore the relationship between unemployment and gasoline affordability more directly in the later regression analysis.

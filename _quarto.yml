@@ -3,26 +3,12 @@ project:
   output-dir: docs
   render:
     - index.qmd
-    - visuals/interactive_map_final.qmd
-    - visuals/summary_table.qmd
-    - visuals/scatter_regression.qmd
 # Can customize this section with options from the following page:
 # https://quarto.org/docs/websites/website-navigation.html
 website:
   title: "Pump and Prosper"
   navbar:
     logo: images/PUMP_PROSPER.png
-    left:
-      - text: "Gasoline Prices"
-        menu:
-          - href: visuals/interactive_map_final.qmd
-            text: "Interactive Maps"
-          - href: visuals/summary_table.qmd
-            text: "Regional Comparisons"
-      - text: "Affordability"
-        menu:
-          - href: visuals/scatter_regression.qmd
-            text: "Affordability and Unemployment"
 format:
   html:
     date: last-modified
@@ -54,5 +40,5 @@ format:
 # Add default code chunk execution options here
 execute:
   echo: false
-
-  
+  warning: false
+  message: false

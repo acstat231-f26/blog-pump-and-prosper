@@ -1,21 +1,13 @@
----
-title: "Gasoline Affordability and Unemployment"
-format: html
-execute:
-  echo: false
-  message: false
-  warning: false
----
-
 ```{r}
-#| label: setup
+#| label: setup-scatter
+#| include: false
 
 library(tidyverse)
 library(plotly)
 library(broom)
 
 combined_data <- read_csv(
-  "../data/combined_data.csv",
+  "data/combined_data.csv",
   show_col_types = FALSE
 )
 
@@ -29,7 +21,7 @@ sept <- combined_data |>
   )
 ```
 
-## Gas prices and unemployment
+### Gas prices and unemployment
 
 Our main question is whether states with higher gasoline prices also have higher unemployment. Each point represents a state, colored by region. Use the slider to explore different months. The gray line shows the fitted regression, and the shaded band shows its uncertainty.
 
@@ -152,7 +144,7 @@ tidy(gas_model) |>
 
 The trend line rises: on average, a state where gas costs \$1 more per gallon has an unemployment rate about `r round(coef(gas_model)["MRA_Regular"], 1)` percentage points higher (p = `r round(gas_summary$coefficients["MRA_Regular", "Pr(>|t|)"], 3)`). However, gas prices explain only about `r round(gas_summary$r.squared * 100)`% of the variation in unemployment across states (R² = `r format(round(gas_summary$r.squared, 2), nsmall = 2)`), and the points are widely scattered around the line, so the relationship is weak. Because this compares states at a single point in time, it shows an association, not that higher gas prices cause higher unemployment.
 
-## Gasoline affordability and unemployment
+### Gasoline affordability and unemployment
 
 To see whether states with weaker labor markets also faced a heavier gasoline burden, we compare each state's unemployment rate with the number of hours of work needed to buy 15 gallons of regular gasoline in September 2026. Each point is a state, colored by region, and the gray line is a straight-line trend fitted across all states, with a shaded band showing the uncertainty around it. The trend line stays fairly flat, suggesting little relationship between unemployment and gasoline affordability across states. Hover over any point to see the state and its values.
 

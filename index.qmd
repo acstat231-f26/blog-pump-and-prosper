@@ -1,10 +1,6 @@
 ---
 title: "Pump and Prosper"
 subtitle: "Gasoline Prices and Economic Well-Being Across the United States"
-author:
-  - "Declan DuBois"
-  - "Tetsuya Tanaka"
-  - "Zhi Heng Chen"
 abstract: "TEST"
 nocite: "@*"
 ---
@@ -21,52 +17,8 @@ combined_data <- read_csv(
 )
 ```
 
-## Introduction
 
-![](images/PUMP_PROSPER.png){width=350px fig-align="center"}
-
-NEED TEXT HERE
-
-## Our research questions
-
-[REFINE THESE TO MATCH VISUALS]
-
-- How have real gasoline prices evolved across the United States?
-- Which states and regions have experienced the largest increases?
-- How have changes in gasoline prices affected affordability relative to earnings?
-
-```{r}
-#| label: fig-national-gas-prices
-#| fig-cap: "Monthly average real regular gasoline prices across the 50 states."
-
-combined_data |>
-  group_by(month) |>
-  summarise(
-    average_price = mean(MRA_Regular),
-    .groups = "drop"
-  ) |>
-  ggplot(aes(x = month, y = average_price)) +
-  geom_line(linewidth = 1, color = "steelblue") +
-  geom_point(color = "steelblue") +
-  labs(
-    x = NULL,
-    y = "Price per gallon ($)",
-    subtitle = "Expressed in September 2026 dollars"
-  ) +
-  theme_minimal()
-```
-
-## Explore our findings
-
-### The evolution of gasoline prices
-
-[Explore our interactive maps](visuals/interactive_map_final.qmd).
-
-### Regional differences
-
-[Compare gasoline price changes across states and regions](visuals/summary_table.qmd).
-
-### Gasoline affordability
+![](images/PUMP_PROSPER.png){width=500px fig-align="center"}
 
 ## Contributors
 
@@ -103,6 +55,51 @@ combined_data |>
 :::
 
 ::::
+
+## Introduction
+
+NEED TEXT HERE
+
+## Our research questions
+
+[REFINE THESE TO MATCH VISUALS]
+
+- How have real gasoline prices evolved across the United States?
+- Which states and regions have experienced the largest increases?
+- How have changes in gasoline prices affected affordability relative to earnings?
+
+```{r}
+#| label: fig-national-gas-prices
+#| fig-cap: "Monthly average real regular gasoline prices across the 50 states."
+
+combined_data |>
+  group_by(month) |>
+  summarise(
+    average_price = mean(MRA_Regular),
+    .groups = "drop"
+  ) |>
+  ggplot(aes(x = month, y = average_price)) +
+  geom_line(linewidth = 1, color = "steelblue") +
+  geom_point(color = "steelblue") +
+  labs(
+    x = NULL,
+    y = "Price per gallon ($)",
+    subtitle = "Expressed in September 2026 dollars"
+  ) +
+  theme_minimal()
+```
+
+## Gasoline prices and unemployment across states
+
+{{< include visuals/interactive_map_final.qmd >}}
+
+## Regional differences in gasoline prices
+
+{{< include visuals/summary_table.qmd >}}
+
+## Gasoline prices, affordability, and unemployment
+
+{{< include visuals/scatter_regression.qmd >}}
 
 ## Software and Resources
 
