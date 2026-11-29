@@ -12,48 +12,145 @@ execute:
 
 library(tidyverse)
 library(plotly)
+library(broom)
 
-# Load the combined data and keep only September 2026,
-# so each state appears once.
 combined_data <- read_csv(
   "../data/combined_data.csv",
   show_col_types = FALSE
 )
 
+# Only September 2026 (used for the tables and text)
 sept <- combined_data |>
   filter(month == "2026-09-01") |>
-  mutate(for_hover = paste0(State, ": ",
-                            unemployment_rate, "% unemployment, ",
-                            round(hours_per_fillup, 1), " hours"),
-         for_hover_gas = paste0(State, ": $",
-                                MRA_Regular, "/gallon, ",
-                                unemployment_rate, "% unemployment"))
+  mutate(
+    for_hover = paste0(State, ": ",
+                       unemployment_rate, "% unemployment, ",
+                       round(hours_per_fillup, 1), " hours")
+  )
 ```
 
 ## Gas prices and unemployment
 
-Our main question is whether states with higher gasoline prices also have higher unemployment. Here, each point is a state in September 2026, colored by region. The x-axis is the real price of regular gasoline, and the y-axis is the unemployment rate. The gray line is a straight-line trend fitted across all 50 states, and the shaded band shows the uncertainty around it.
+Our main question is whether states with higher gasoline prices also have higher unemployment. Each point represents a state, colored by region. Use the slider to explore different months. The gray line shows the fitted regression, and the shaded band shows its uncertainty.
 
 ```{r}
 #| label: fig-scatter-gas-unemployment
-#| fig-cap: "Real price of regular gasoline and unemployment rate, by state, September 2026. The gray line shows a straight-line trend, and the shaded band shows the uncertainty around it."
+#| fig-cap: "Gasoline prices (September 2026 dollars) and unemployment rates by state and month."
 
-# Scatterplot with a straight-line trend and uncertainty band
-gas_plot <- ggplot(sept, aes(x = MRA_Regular, y = unemployment_rate)) +
-  geom_smooth(method = "lm", color = "gray30", fill = "gray80") +
-  geom_point(aes(color = Region, text = for_hover_gas)) +
-  labs(
-    x = "Real price of regular gasoline ($ per gallon)",
-    y = "Unemployment rate (%)",
-    color = "Region"
+# Regression for September 2026
+gas_model <- lm(unemployment_rate ~ MRA_Regular, data = sept)
+gas_summary <- summary(gas_model)
+
+# Leave out November 2024 since it's only a partial month
+monthly <- combined_data |>
+  filter(month >= as.Date("2024-12-01")) |>
+  mutate(
+    for_hover_gas = paste0(
+      State, ": $", MRA_Regular, "/gallon, ",
+      unemployment_rate, "% unemployment"
+    )
+  )
+
+unique_months <- sort(unique(monthly$month))
+
+# Keep the axes the same for every month
+x_limits <- range(monthly$MRA_Regular)
+y_limits <- range(monthly$unemployment_rate)
+
+# Make a scatterplot for each month (same idea as the interactive map)
+plotly_plots <- list()
+for (i in seq_along(unique_months)) {
+  month_data <- monthly |> filter(month == unique_months[i])
+
+  # Slope and p-value for this month
+  month_slope <- tidy(lm(unemployment_rate ~ MRA_Regular, data = month_data)) |>
+    filter(term == "MRA_Regular")
+  stat_label <- paste0(
+    "Slope = ", round(month_slope$estimate, 3),
+    "\np-value = ", round(month_slope$p.value, 3)
+  )
+
+  month_plot <- ggplot(
+    month_data,
+    aes(x = MRA_Regular, y = unemployment_rate)
   ) +
-  theme_minimal()
+    geom_smooth(
+      method = "lm", formula = y ~ x,
+      color = "gray30", fill = "gray80"
+    ) +
+    geom_point(aes(color = Region, text = for_hover_gas)) +
+    annotate(
+      "text",
+      x = x_limits[1] + 0.35, y = y_limits[2],
+      label = stat_label
+    ) +
+    coord_cartesian(xlim = x_limits, ylim = y_limits) +
+    labs(
+      title = "States with pricier gas tend to have higher unemployment",
+      x = "Gas price ($ per gallon, September 2026 dollars)",
+      y = "Unemployment rate (%)",
+      color = "Region"
+    ) +
+    theme_minimal()
 
-# Make the plot interactive
-ggplotly(gas_plot, tooltip = "text")
+  plotly_plots[[i]] <- plotly_build(ggplotly(month_plot, tooltip = "text"))
+}
+
+# Put every month's traces in one list and keep track of which month each is from
+all_traces <- list()
+trace_month <- c()
+for (i in seq_along(plotly_plots)) {
+  month_traces <- plotly_plots[[i]]$x$data
+  all_traces <- c(all_traces, month_traces)
+  trace_month <- c(trace_month, rep(i, length(month_traces)))
+}
+
+# Start on September 2026
+last <- length(unique_months)
+for (j in seq_along(all_traces)) {
+  all_traces[[j]]$visible <- trace_month[j] == last
+}
+
+combined <- plotly_plots[[last]]
+combined$x$data <- all_traces
+
+# Each slider step only shows that month's traces
+tickers <- list()
+for (i in seq_along(unique_months)) {
+  tickers[[i]] <- list(
+    method = "restyle",
+    args = list("visible", trace_month == i),
+    label = format(unique_months[i], "%b %Y")
+  )
+}
+
+combined$x$layout$sliders <- list(
+  list(
+    active = last - 1,
+    currentvalue = list(prefix = "Month: "),
+    pad = list(t = 60),
+    steps = tickers
+  )
+)
+
+combined
 ```
 
-The trend line rises: states with more expensive gas tend to have somewhat higher unemployment, though the points are widely scattered around the line, so the relationship is weak. Because this compares states at a single point in time, it shows an association, not that higher gas prices cause higher unemployment.
+```{r}
+#| label: tbl-gas-model
+#| tbl-cap: "Straight-line model of unemployment rate on gas price, September 2026."
+
+tidy(gas_model) |>
+  filter(term == "MRA_Regular") |>
+  mutate(term = "Gas price ($ per gallon)") |>
+  select(term, estimate, p.value) |>
+  knitr::kable(
+    digits = 3,
+    col.names = c("Term", "Estimate", "p-value")
+  )
+```
+
+The trend line rises: on average, a state where gas costs \$1 more per gallon has an unemployment rate about `r round(coef(gas_model)["MRA_Regular"], 1)` percentage points higher (p = `r round(gas_summary$coefficients["MRA_Regular", "Pr(>|t|)"], 3)`). However, gas prices explain only about `r round(gas_summary$r.squared * 100)`% of the variation in unemployment across states (R² = `r format(round(gas_summary$r.squared, 2), nsmall = 2)`), and the points are widely scattered around the line, so the relationship is weak. Because this compares states at a single point in time, it shows an association, not that higher gas prices cause higher unemployment.
 
 ## Gasoline affordability and unemployment
 
@@ -61,11 +158,16 @@ To see whether states with weaker labor markets also faced a heavier gasoline bu
 
 ```{r}
 #| label: fig-scatter-unemployment
-#| fig-cap: "Unemployment rate and hours of work needed to buy 15 gallons of regular gasoline, by state, September 2026. The gray line shows a straight-line trend, and the shaded band shows the uncertainty around it."
+#| fig-cap: "Unemployment rate and hours of work needed to buy 15 gallons of regular gasoline, by state, September 2026."
 
-# Scatterplot with a straight-line trend and uncertainty band
-scatter_plot <- ggplot(sept, aes(x = unemployment_rate, y = hours_per_fillup)) +
-  geom_smooth(method = "lm", color = "gray30", fill = "gray80") +
+scatter_plot <- ggplot(
+  sept,
+  aes(x = unemployment_rate, y = hours_per_fillup)
+) +
+  geom_smooth(
+    method = "lm", formula = y ~ x,
+    color = "gray30", fill = "gray80"
+  ) +
   geom_point(aes(color = Region, text = for_hover)) +
   labs(
     x = "Unemployment rate (%)",
@@ -74,6 +176,24 @@ scatter_plot <- ggplot(sept, aes(x = unemployment_rate, y = hours_per_fillup)) +
   ) +
   theme_minimal()
 
-# Make the plot interactive
 ggplotly(scatter_plot, tooltip = "text")
+```
+
+```{r}
+#| label: tbl-fill-model
+#| tbl-cap: "Straight-line model of hours of work for 15 gallons on unemployment rate, September 2026."
+
+fill_model <- lm(
+  hours_per_fillup ~ unemployment_rate,
+  data = sept
+)
+
+tidy(fill_model) |>
+  filter(term == "unemployment_rate") |>
+  mutate(term = "Unemployment rate (%)") |>
+  select(term, estimate, p.value) |>
+  knitr::kable(
+    digits = 3,
+    col.names = c("Term", "Estimate", "p-value")
+  )
 ```
