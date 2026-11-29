@@ -1,6 +1,10 @@
 ```{r}
 #| label: setup-map
 #| include: false
+#| echo: false
+#| message: false
+#| warning: false
+
 
 library(tidyverse)
 library(sf)
@@ -18,6 +22,9 @@ We used interactive maps to examine how real gasoline prices (dollars per gallon
 #| label: fig-interactive-state-maps
 #| eval: true
 #| cache: false
+#| echo: false
+#| message: false
+#| warning: false
 #| fig-cap: |
 #|   Monthly real regular gasoline prices and unemployment rates across the contiguous United States
 #|   November 2024–September 2026.
@@ -138,7 +145,7 @@ combined$x$layout$sliders <- list(
 
 # Centered Titles for the two maps
 combined$x$layout$annotations <- list(
-  list(text = "Average Regular Gas Price by State",
+  list(text = "Average Regular \n Gas Price by State",
        x = 0.21, y = 0.73,
        xref = "paper", yref = "paper",
        showarrow = FALSE, xanchor = "center"),
