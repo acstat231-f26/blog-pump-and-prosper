@@ -1,0 +1,64 @@
+```{r}
+#| label: setup-table-interactive
+#| include: false
+
+# Everything this file needs, so it can run on its own
+library(tidyverse)
+library(DT)
+
+# Import the prepared comparison dataset.
+# Factors allow DT to generate categorical dropdown filters.
+comparison <- read_csv(
+  "data/gas_price_comparisons.csv",
+  col_types = cols(
+    State = col_factor(),
+    Region = col_factor(),
+    start_month = col_factor(),
+    end_month = col_factor()
+  )
+)
+```
+
+```{r}
+#| label: interactive-gas-comparisons
+#| fig-cap: |
+#|  Interactive Table\
+#|  Created by Declan DuBois
+
+# Display the prepared dataset with categorical and price filters.
+# Prices are formatted as dollars, while proportional changes
+# are displayed as percentages.
+datatable(
+  comparison,
+  filter = "top",
+  rownames = FALSE,
+  colnames = c(
+    "State",
+    "Region",
+    "Start Month",
+    "End Month",
+    "Start Price",
+    "End Price",
+    "% Change"
+  ),
+  options = list(
+    pageLength = 10,
+    columnDefs = list(
+      list(targets = 6, searchable = FALSE)
+    ),
+    order = list(
+      list(2, "asc"),
+      list(3, "desc"),
+      list(0, "asc")
+    )
+  )
+) |>
+  formatCurrency(
+    c("start_price", "end_price"),
+    digits = 2
+  ) |>
+  formatPercentage(
+    "pct_change",
+    digits = 2
+  )
+```

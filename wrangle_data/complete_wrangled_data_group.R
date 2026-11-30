@@ -280,7 +280,8 @@ combined_data <- combined_data |>
 # Finally we are going to round our prices
 # Create a vector of all gasoline price variable names
 allprices <- c( "MNA_Regular", "MNA_Mid.Grade", "MNA_Premium", "MNA_Diesel",
-                "MRA_Regular", "MRA_Mid.Grade", "MRA_Premium", "MRA_Diesel")
+                "MRA_Regular", "MRA_Mid.Grade", "MRA_Premium", "MRA_Diesel",
+                "real_weekly_earnings")
 
 # Round all gasoline prices to two decimal places
 combined_data <- combined_data |>

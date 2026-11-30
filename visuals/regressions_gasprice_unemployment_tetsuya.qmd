@@ -1,0 +1,180 @@
+```{r}
+#| label: setup-scatter
+#| include: false
+
+#importing the library
+library(tidyverse)
+library(plotly)
+library(broom)
+
+#read our file files
+combined_data <- read_csv("data/combined_data.csv",
+                          show_col_types = FALSE) |>
+  mutate(month = as.Date(month))
+
+#creating our default dataset
+sept <- combined_data |>
+  filter(month == as.Date("2026-09-01")) |>
+  mutate(for_hover = paste0(State, ": ", unemployment_rate,
+                            "% unemployment, ",
+                            round(hours_per_fillup, 1), " hours"))
+
+#here we are trying to show the hover text that we would put in
+monthly <- combined_data |>
+  filter(month >= as.Date("2024-12-01")) |>
+  mutate(for_hover_gas = paste0(State, ": $", round(MRA_Regular, 2),
+                                "/gallon, ", unemployment_rate,
+                                "% unemployment"))
+
+#sort out the unique months
+unique_months <- sort(unique(monthly$month))
+
+#find the range of the axis so that we can ensure the color consistency later
+x_limits <- range(monthly$MRA_Regular, na.rm = TRUE)
+y_limits <- range(monthly$unemployment_rate, na.rm = TRUE)
+
+# Create monthly slider for the selected regression model
+make_regression_plot <- function(model_type) {
+
+  # Select regression formula
+  formulas <- list(
+    Linear = y ~ x,
+    Quadratic = y ~ x + I(x^2),
+    Cubic = y ~ x + I(x^2) + I(x^3)
+  )
+  model_formula <- formulas[[model_type]]
+
+  plotly_plots <- list() #empty list to store the plots
+
+  #repeat once for each month
+  for (i in seq_along(unique_months)) {
+    month_data <- monthly |> filter(month == unique_months[i]) #this current month on the loop
+
+    # Fit the model and calculate R-squared
+    model <- lm(
+      update(model_formula, unemployment_rate ~ .),
+      data = month_data |> rename(x = MRA_Regular)
+    )
+    #calculate hte rsquare from the prevoius model
+    r_squared <- round(summary(model)$r.squared, 3)
+
+    #calculate the correlation coefficient between gas price and unemployment
+    correlation <- round(cor(month_data$MRA_Regular,
+                             month_data$unemployment_rate,
+                             use = "complete.obs"), 3)
+
+    #creates the actual scatterplot
+    month_plot <- ggplot(
+      month_data,
+      aes(x = MRA_Regular, y = unemployment_rate)
+    ) +
+      geom_smooth(method = "lm", formula = model_formula,
+                  color = "gray30", fill = "gray80") +
+      geom_point(aes(color = Region, text = for_hover_gas)) +
+      coord_cartesian(xlim = x_limits, ylim = y_limits) +
+      labs(
+        title = paste("Gas prices and unemployment:", model_type),
+        x = "Gas price ($ per gallon, September 2026 dollars)",
+        y = "Unemployment rate (%)",
+        color = "Region"
+      ) +
+      theme_minimal()
+    
+    
+#converts ggplot into an interactive Plotly graph.
+    fig <- plotly_build(ggplotly(month_plot, tooltip = "text"))
+
+    # Add R-squared as a trace so it updates with the slider
+    fig <- add_trace(
+      fig,
+      x = x_limits[1] + 0.05 * diff(x_limits), #placement of the positin
+      y = y_limits[2] - 0.08 * diff(y_limits), #placement of the position
+      type = "scatter", mode = "text",
+      text = paste0("Correlation = ", correlation, "<br>R² = ", r_squared),
+      textposition = "middle right",
+      hoverinfo = "skip", showlegend = FALSE,
+      inherit = FALSE
+    )
+
+    plotly_plots[[i]] <- plotly_build(fig)
+  }
+
+  # Combine every month's traces
+  all_traces <- list()
+  trace_month <- c()
+
+  for (i in seq_along(plotly_plots)) {
+    month_traces <- plotly_plots[[i]]$x$data
+    all_traces <- c(all_traces, month_traces)
+    trace_month <- c(trace_month, rep(i, length(month_traces)))
+  }
+
+  # Start on September 2026
+  last <- which(unique_months == as.Date("2026-09-01"))
+
+  for (j in seq_along(all_traces)) {
+    all_traces[[j]]$visible <- trace_month[j] == last
+  }
+
+  combined <- plotly_plots[[last]]
+  combined$x$data <- all_traces
+
+  # Monthly slider
+  tickers <- list()
+  for (i in seq_along(unique_months)) {
+    tickers[[i]] <- list(
+      method = "restyle",
+      args = list("visible", trace_month == i),
+      label = format(unique_months[i], "%b %Y")
+    )
+  }
+
+  combined$x$layout$sliders <- list(
+    list(active = last - 1,
+         currentvalue = list(prefix = "Month: "),
+         pad = list(t = 60),
+         steps = tickers)
+  )
+
+  combined
+}
+```
+
+## Linear regression
+
+::: {.panel-tabset}
+
+## Linear regression
+
+```{r}
+#| label: fig-scatter-linear
+#| fig-cap: |
+#|   Linear regression of gasoline prices and unemployment rates by state and month\
+#|   Created by Tetsuya Tanaka
+
+make_regression_plot("Linear")
+```
+
+## Quadratic regression
+
+```{r}
+#| label: fig-scatter-quadratic
+#| fig-cap: |
+#|   Quadratic regression of gasoline prices and unemployment rates by state and month\
+#|   Created by Tetsuya Tanaka
+
+make_regression_plot("Quadratic")
+```
+
+## Cubic regression
+
+```{r}
+#| label: fig-scatter-cubic
+#| fig-cap: |
+#|   Cubic regression of gasoline prices and unemployment rates by state and month\
+#|   Created by Tetsuya Tanaka
+
+make_regression_plot("Cubic")
+```
+
+::: 

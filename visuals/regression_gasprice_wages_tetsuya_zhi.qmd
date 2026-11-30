@@ -1,0 +1,144 @@
+```{r}
+#| label: setup-earnings
+#| include: false
+
+library(tidyverse)
+library(plotly)
+library(broom)
+
+# Read the combined dataset created by the wrangling script
+earnings_data <- read_csv("data/combined_data.csv",
+                          show_col_types = FALSE) |>
+  mutate(month = as.Date(month))
+
+# Monthly data starting December 2024, with hover text using real weekly earnings
+monthly_earnings <- earnings_data |>
+  filter(month >= as.Date("2024-12-01")) |>
+  mutate(state_name = state.name[match(State, state.abb)],
+         for_hover_earnings = paste0(state_name, ": ", unemployment_rate,
+                                     "% unemployment, $",
+                                     round(real_weekly_earnings, 2),
+                                     " per week"))
+```
+
+```{r}
+#| label: fig-scatter-earnings
+#| fig-cap: |
+#|   Unemployment rate and real weekly earnings by state and month\
+#|   Created by Tetsuya Tanaka and Zhi Heng Chen
+
+# All unique months (chronologically)
+unique_months <- sort(unique(monthly_earnings$month))
+
+# The slider starts on September 2026
+start <- which(unique_months == as.Date("2026-09-01"))
+
+# Fixed axis ranges, so the points are comparable across months
+earnings_x_limits <- range(monthly_earnings$unemployment_rate, na.rm = TRUE)
+earnings_y_limits <- range(monthly_earnings$real_weekly_earnings, na.rm = TRUE)
+
+# Empty list which is then filled with one scatterplot for each month
+plotly_plots <- list()
+
+# For loop to create a different scatterplot for each month
+for (i in seq_along(unique_months)) {
+  # Filtering for the unique month
+  month_data <- monthly_earnings |>
+    filter(month == unique_months[i])
+
+  # Fit the straight-line model using only this month's data
+  model <- lm(real_weekly_earnings ~ unemployment_rate, data = month_data)
+  r_squared <- round(summary(model)$r.squared, 3)
+
+  # Correlation between unemployment rate and real weekly earnings
+  correlation <- round(cor(month_data$unemployment_rate,
+                           month_data$real_weekly_earnings,
+                           use = "complete.obs"), 3)
+
+  # Scatterplot for one month
+  month_plot <- ggplot(
+    month_data,
+    aes(x = unemployment_rate, y = real_weekly_earnings)
+  ) +
+    geom_smooth(method = "lm", formula = y ~ x,
+                color = "gray30", fill = "gray80") +
+    geom_point(aes(color = Region, text = for_hover_earnings)) +
+    coord_cartesian(xlim = earnings_x_limits, ylim = earnings_y_limits) +
+    labs(
+      title = "Unemployment and real weekly earnings",
+      x = "Unemployment rate (%)",
+      y = "Real weekly earnings ($, September 2026 dollars)",
+      color = "Region"
+    ) +
+    theme_minimal()
+
+  # Converts ggplot into an interactive Plotly graph
+  fig <- plotly_build(ggplotly(month_plot, tooltip = "text"))
+
+  # Add correlation and R-squared as a trace so they update with the slider
+  fig <- add_trace(
+    fig,
+    x = earnings_x_limits[1] + 0.05 * diff(earnings_x_limits),
+    y = earnings_y_limits[2] - 0.08 * diff(earnings_y_limits),
+    type = "scatter", mode = "text",
+    text = paste0("Correlation = ", correlation, "<br>R² = ", r_squared),
+    textposition = "middle right",
+    hoverinfo = "skip", showlegend = FALSE,
+    inherit = FALSE
+  )
+
+  plotly_plots[[i]] <- plotly_build(fig)
+}
+
+# Same idea as the maps: each month's plot has its own set of "traces",
+# so we combine all the traces and let the slider decide which ones are shown.
+
+# Empty list that will collect the traces from every month
+all_traces <- list()
+
+# Empty vector to record which month each trace came from.
+trace_month <- c()
+
+# Go through each month's plotly plot, one at a time
+for (i in seq_along(plotly_plots)) {
+  # Grab this month's traces and append them
+  month_traces <- plotly_plots[[i]]$x$data
+  all_traces <- c(all_traces, month_traces)
+
+  # Labels where the traces came from
+  trace_month <- c(trace_month, rep(i, length(month_traces)))
+}
+
+# This for loop determines which traces are initially shown (September 2026)
+for (j in seq_along(all_traces)) {
+  all_traces[[j]]$visible <- trace_month[j] == start
+}
+
+# Inherit the starting month's layout, then add in all the traces
+combined_earnings <- plotly_plots[[start]]
+combined_earnings$x$data <- all_traces
+
+# Create the slider and the ticker marks
+tickers <- list()
+for (i in seq_along(unique_months)) {
+  month_name <- format(as.Date(unique_months[i]), "%B %Y")
+  show_specific_month <- trace_month == i
+
+  # Controls what occurs on each ticker
+  tickers[[i]] <- list(
+    method = "restyle",
+    args = list("visible", show_specific_month),
+    label = month_name)
+}
+
+# Attach the slider to the combined figure
+combined_earnings$x$layout$sliders <- list(
+  list(
+    active = start - 1,
+    currentvalue = list(prefix = "Month: "),
+    pad = list(t = 60),
+    steps = tickers))
+
+# Display the final combined interactive scatterplot
+combined_earnings
+```

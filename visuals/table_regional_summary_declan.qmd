@@ -1,0 +1,50 @@
+```{r}
+#| label: setup-table-regional
+#| include: false
+
+
+library(tidyverse)
+
+# Import the prepared comparison dataset.
+comparison <- read_csv(
+  "data/gas_price_comparisons.csv",
+  col_types = cols(
+    State = col_factor(),
+    Region = col_factor(),
+    start_month = col_factor(),
+    end_month = col_factor()
+  )
+)
+```
+
+```{r}
+#| label: tbl-regional-summary
+#| fig-cap: |
+#|  Regional changes in real regular gasoline prices\
+#|  January–September 2026\
+#|  Created by Declan DuBois
+
+# Summarize the distribution of state-level price changes
+# within each geographical region during 2026.
+comparison |>
+  filter(
+    start_month == "2026-01",
+    end_month == "2026-09"
+  ) |>
+  group_by(Region) |>
+  summarise(
+    Mean = mean(pct_change) * 100,
+    Median = median(pct_change) * 100,
+    SD = sd(pct_change) * 100,
+    Min = min(pct_change) * 100,
+    Max = max(pct_change) * 100,
+    .groups = "drop"
+  ) |>
+  knitr::kable(
+    digits = 2,
+    col.names = c(
+      "Region", "Mean (%)", "Median (%)",
+      "SD (pp)", "Min (%)", "Max (%)"
+    )
+  )
+```

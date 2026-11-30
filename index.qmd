@@ -60,7 +60,7 @@ combined_data <- read_csv(
 
 Motor vehicles are an essential part of life in this country. According to a 2024 Pew Research report, 92% of U.S. households have access to at least one vehicle, and 78% of American workers commute by car, truck, or van [@pew2024]. Given the extent to which Americans rely on their vehicles, increases in one of the key costs associated with their daily use, gasoline, can have far-reaching economic consequences.
 
-The Iran War, which began in late February 2026, disrupted global oil supplies and triggered a sharp increase in gasoline prices [@dallasfed2026]. Drawing on state-level gasoline price, employment, and earnings data from November 2024 to September 2026, we seek to analyze the extent of this shock across time and geography within the United States, as well as its relationship with broader economic conditions, particularly unemployment rates and gasoline affordability. To do so, we employ regional comparisons, interactive maps, and linear regression.
+The Iran War, which began in late February 2026, disrupted global oil supplies and triggered a sharp increase in gasoline prices [@dallasfed2026]. Drawing on state-level gasoline price, employment, and earnings data from November 2024 to September 2026, we seek to analyze the extent of this shock across time and geography within the United States, as well as its relationship with broader economic conditions, particularly unemployment rates and affordability. To do so, we employ regional comparisons, interactive maps, and linear regression.
 
 Between January and September 2026, inflation-adjusted (real) gasoline prices increased in every state, with the average state experiencing an increase of 50.1%. The magnitude of these increases varied considerably across states and regions, with the Midwest experiencing the largest average increase and the Northeast experiencing the smallest and most uniform increases. While states with higher gasoline prices generally exhibited higher unemployment rates, increases in gasoline prices over time did not consistently coincide with increases in unemployment. Furthermore, after accounting for differences in earnings, we found little relationship between gasoline affordability and unemployment.
 
@@ -159,17 +159,34 @@ However, the onset of the Iran War and the ensuing blockade of the Strait of Hor
 
 These figures represent an equally weighted average across all 50 states and therefore obscure considerable geographical variation. In the following sections, we analyze these price increases on a state-by-state basis to gain a clearer understanding of which parts of the country were hit hardest.
 
-## Gasoline prices and unemployment across states
+## Gasoline prices and unemployment across 
 
-{{< include visuals/interactive_map_final.qmd >}}
+For our first point of analysis we used interactive maps to examine how real gasoline prices (dollars per gallon, adjusted for inflation) and unemployment rates (percent) varied across the contiguous United States from November 2024 to September 2026. The two maps display these variables side by side for each month, allowing us to compare differences between states and observe how regional patterns changed over time. We also used a consistent color scale across all months, ensuring that changes in color represent actual changes in gasoline prices and unemployment rather than changes in the scale itself. Readers can use the slider to explore these patterns over time and hover over individual states to view their values.
+
+To exam the strength mentioned in the previous part
+
+see whether states with weaker labor markets also faced a heavier gasoline burden, we compare each state’s unemployment rate with the number of hours of work needed to buy 15 gallons of regular gasoline in September 2026. Each point is a state, colored by region, and the gray line is a straight-line trend fitted across all states, with a shaded band showing its uncertainty. The nearly flat trend suggests little relationship between unemployment and gasoline affordability across states. Hover over any point to see the state and its values. Adjusted 
+ accounts for model complexity, helping us determine whether including additional terms meaningfully improves the model’s fit.
+
+{{< include visuals/interactive_state_maps_zhi.qmd >}}
+
+Across the country, states with higher gasoline prices also tended to have higher unemployment rates. This positive relationship was apparent in most monthly snapshots throughout the period we examined, although its strength varied across states and months. The pattern was particularly noticeable along the West Coast, where California, Oregon, and Washington consistently had some of the highest gasoline prices and relatively high unemployment. Over the full period, these three states averaged approximately $4.68 per gallon and 5.1% unemployment, compared with national averages of approximately $3.46 per gallon and 3.9% unemployment. California stood out in particular, averaging approximately $5.11 per gallon and 5.4% unemployment, the highest averages among the states for both measures.
+
+To exam
+
+{{< include visuals/regressions_gasprice_unemployment_tetsuya.qmd >}}
+
+
 
 ## Regional differences in gasoline prices
 
-{{< include visuals/summary_table.qmd >}}
+{{< include visuals/interactive_table_declan.qmd >}}
+{{< include visuals/table_regional_summary_declan.qmd >}}
 
 ## Gasoline prices, affordability, and unemployment
 
-{{< include visuals/scatter_regression.qmd >}}
+{{< include visuals/regression_gasprice_wages_tetsuya_zhi.qmd >}}
+{{< include visuals/regressions_gasprice_unemployment_tetsuya.qmd >}}
 
 ## Conclusion
 
