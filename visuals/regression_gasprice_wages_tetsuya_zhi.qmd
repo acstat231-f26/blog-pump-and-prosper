@@ -67,7 +67,7 @@ for (i in seq_along(unique_months)) {
     labs(
       title = "Unemployment and real weekly earnings",
       x = "Unemployment rate (%)",
-      y = "Real weekly earnings ($, September 2026 dollars)",
+      y = "Real weekly earnings ($)",
       color = "Region"
     ) +
     theme_minimal()
