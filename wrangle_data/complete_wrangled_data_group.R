@@ -69,9 +69,6 @@ weekly_earnings_all <- weekly_earnings_all |>
   filter(!is.na(CPIAUCNS)) |>
   select(-CPIAUCNS)
 
-# Save the cleaned dataset so it can be imported without re-wrangling.
-write_csv(weekly_earnings_all, file.path(data_dir, "weekly_earnings_all.csv"))
-
 
 # Combine monthly weekly-hours observations for all states.
 weekly_hours_all <- tibble()
@@ -93,8 +90,6 @@ weekly_hours_all <- weekly_hours_all |>
   mutate(Year = year(Date),
          Month = month(Date)) |>
   select(-Date)
-
-write_csv(weekly_hours_all, file.path(data_dir, "weekly_hours_all.csv"))
 
 
 # Gasoline prices — Declan DuBois
@@ -155,9 +150,6 @@ gas_real <- gas_cpi |>
 gas_real_complete <- gas_real |>
   filter(!is.na(CPIAUCNS))
 
-# Save the cleaned dataset so it can be imported without re-wrangling.
-write_csv(gas_real_complete, file.path(data_dir, "gas_real.csv"))
-
 
 # Unemployment and labor-force participation — Tetsuya Tanaka
 
@@ -195,10 +187,6 @@ unemployment_all <- unemployment_all |>
 unemployment_complete <- unemployment_all |>
   filter(!is.na(unemployment_rate))
 
-# Save the cleaned intermediate data for reproduction and possible later use.
-write_csv(unemployment_complete,
-          file.path(data_dir, "unemployment_all.csv"))
-
 
 # Create an empty dataframe
 labor_force_all <- tibble()
@@ -233,10 +221,6 @@ labor_force_all <- labor_force_all |>
 # Drop them rather than substituting invented values.
 labor_force_all <- labor_force_all |>
   filter(!is.na(labor_force_participation_rate))
-
-# Save the cleaned dataset so it can be imported without re-wrangling.
-write_csv(labor_force_all,
-          file.path(data_dir, "labor_force_participation_all.csv"))
 
 
 # Combine the four main datasets — Tetsuya Tanaka
@@ -296,7 +280,7 @@ combined_data <- combined_data |>
 # Finally we are going to round our prices
 # Create a vector of all gasoline price variable names
 allprices <- c( "MNA_Regular", "MNA_Mid.Grade", "MNA_Premium", "MNA_Diesel",
-  "MRA_Regular", "MRA_Mid.Grade", "MRA_Premium", "MRA_Diesel")
+                "MRA_Regular", "MRA_Mid.Grade", "MRA_Premium", "MRA_Diesel")
 
 # Round all gasoline prices to two decimal places
 combined_data <- combined_data |>
