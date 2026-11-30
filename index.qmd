@@ -1,6 +1,7 @@
 ---
 title: "Pump and Prosper"
 subtitle: "Gasoline Prices and Economic Well-Being Across the United States"
+Authors: Declan DuBois, Zhi Heng Chen, Tetsuya Tanaka
 nocite: "@*"
 ---
 

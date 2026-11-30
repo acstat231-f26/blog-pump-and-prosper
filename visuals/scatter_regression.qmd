@@ -235,8 +235,6 @@ scatter_plot <- ggplot(
 ggplotly(scatter_plot, tooltip = "text")
 ```
 
-Our model estimates that a one-percentage-point difference in unemployment rates between states is associated with a difference of approximately 0.01 hours, or 36 seconds, in the time needed to purchase 15 gallons of gasoline. Given the small estimated relationship and high p-value (0.756), we find little evidence of an association between unemployment and gasoline affordability across states in September 2026.
-
 ```{r}
 #| label: tbl-fill-model
 #| tbl-cap: "Straight-line model of hours of work for 15 gallons on unemployment rate, September 2026."
@@ -250,3 +248,5 @@ tidy(fill_model) |>
   knitr::kable(digits = 3,
                col.names = c("Term", "Estimate", "p-value"))
 ```
+
+Our model estimates that a one-percentage-point difference in unemployment rates between states is associated with a difference of approximately 0.01 hours, or 36 seconds, in the time needed to purchase 15 gallons of gasoline. Given the small estimated relationship and high p-value (0.756), we find little evidence of an association between unemployment and gasoline affordability across states in September 2026.
