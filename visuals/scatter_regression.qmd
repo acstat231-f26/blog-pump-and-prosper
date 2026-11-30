@@ -212,7 +212,7 @@ The quadratic and cubic models allow the relationship to curve rather than assum
 
 ### Gasoline affordability and unemployment
 
-To see whether states with weaker labor markets also faced a heavier gasoline burden, we compare each state's unemployment rate with the number of hours of work needed to buy 15 gallons of regular gasoline in September 2026. Each point is a state, colored by region, and the gray line is a straight-line trend fitted across all states, with a shaded band showing its uncertainty. The nearly flat trend suggests little relationship between unemployment and gasoline affordability across states. Hover over any point to see the state and its values.
+To see whether states with weaker labor markets also faced a heavier gasoline burden, we compare each state's unemployment rate with the number of hours of work needed to buy 15 gallons of regular gasoline in September 2026. Each point is a state, colored by region, and the gray line is a straight-line trend fitted across all states, with a shaded band showing its uncertainty. The nearly flat trend suggests little relationship between unemployment and gasoline affordability across states. Hover over any point to see the state and its values. Adjusted $R^2$ accounts for model complexity, helping us determine whether including additional terms meaningfully improves the model's fit.
 
 ```{r}
 #| label: fig-scatter-unemployment
@@ -234,6 +234,8 @@ scatter_plot <- ggplot(
 
 ggplotly(scatter_plot, tooltip = "text")
 ```
+
+Our model estimates that a one-percentage-point difference in unemployment rates between states is associated with a difference of approximately 0.01 hours, or 36 seconds, in the time needed to purchase 15 gallons of gasoline. Given the small estimated relationship and high p-value (0.756), we find little evidence of an association between unemployment and gasoline affordability across states in September 2026.
 
 ```{r}
 #| label: tbl-fill-model

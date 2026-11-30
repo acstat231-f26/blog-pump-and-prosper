@@ -125,7 +125,7 @@ We approached our research questions in three ways:
 
 - **Regional comparisons:** We calculated percentage changes in real gasoline prices and used summary statistics to examine the magnitude and variation of these changes across regions.
 
-- **Regression analysis:** We used scatterplots and linear regression to explore whether states with higher gasoline prices or less affordable gasoline also tended to have higher unemployment rates.
+- **Regression analysis:** We used scatterplots and several regression models to explore whether states with higher gasoline prices or less affordable gasoline also tended to have higher unemployment rates.
 
 Our analysis is primarily exploratory. We aim to identify and understand patterns in the data rather than establish causal relationships.
 
