@@ -23,7 +23,7 @@ The wrangling process produces cleaned, analysis-ready datasets for all 50 state
 
 The complete wrangling pipeline is contained in:
 
-`wrangle_data/complete_wrangled_data_declan_and_zhi.R`
+`wrangle_data/complete_wrangled_data_group.R`
 
 The script reads the raw files from `raw_data/`, performs the necessary cleaning and transformations, and saves six datasets in `data/`.
 
@@ -37,14 +37,23 @@ The script requires R and the following packages:
 ### Instructions
 
 1. Open `blog-template.Rproj` in RStudio.
-2. Run the following command in the RStudio Console:
+2. Run the following commands in the RStudio Console:
 
-```r
 source(
-  "wrangle_data/complete_wrangled_data_declan_and_zhi.R",
+  "wrangle_data/complete_wrangled_data_group.R",
   chdir = TRUE
 )
-```
+
+source(
+  "wrangle_data/wrangle_gas_price_comparisons_declan.R",
+  chdir = TRUE
+)
+
+quarto::quarto_render(
+  "wrangle_data/wrangle_interactive_map_zhi.qmd"
+)
+
+quarto::quarto_render()
 
 
 We use `chdir = TRUE` when sourcing the consolidated wrangling script so that relative file paths are interpreted from the script's directory rather than the current RStudio working directory. This allows the script to access the raw datasets and save the processed outputs consistently.

@@ -1,12 +1,4 @@
 
----
-title: "Gasoline Affordability and Unemployment"
-format: html
-execute:
-  echo: false
-  message: false
-  warning: false
----
 
 ```{r}
 #| label: setup-scatter
