@@ -1,7 +1,6 @@
 ---
 title: "Pump and Prosper"
 subtitle: "Gasoline Prices and Economic Well-Being Across the United States"
-abstract: "TEST"
 nocite: "@*"
 ---
 
@@ -58,15 +57,79 @@ combined_data <- read_csv(
 
 ## Introduction
 
-NEED TEXT HERE
+Motor vehicles are an essential part of life in this country. According to a 2024 Pew Research report, 92% of U.S. households have access to at least one vehicle, and 78% of American workers commute by car, truck, or van [@pew2024]. Given the extent to which Americans rely on their vehicles, increases in one of the key costs associated with their daily use, gasoline, can have far-reaching economic consequences.
+
+The Iran War, which began in late February 2026, disrupted global oil supplies and triggered a sharp increase in gasoline prices [@dallasfed2026]. Drawing on state-level gasoline price, employment, and earnings data from November 2024 to September 2026, we seek to analyze the extent of this shock across time and geography within the United States, as well as its relationship with broader economic conditions, particularly unemployment rates and gasoline affordability. To do so, we employ regional comparisons, interactive maps, and linear regression.
+
+Between January and September 2026, inflation-adjusted (real) gasoline prices increased in every state, with the average state experiencing an increase of 50.1%. The magnitude of these increases varied considerably across states and regions, with the Midwest experiencing the largest average increase and the Northeast experiencing the smallest and most uniform increases. While states with higher gasoline prices generally exhibited higher unemployment rates, increases in gasoline prices over time did not consistently coincide with increases in unemployment. Furthermore, after accounting for differences in earnings, we found little relationship between gasoline affordability and unemployment.
+
+Taken together, our findings suggest that the gasoline price shock, though national in scope, was experienced unevenly across the country, and that gasoline prices alone provide an incomplete picture of the economic burden faced by Americans.
+
+::: {.callout-note}
+## What is a real price?
+
+A real price is a price that has been adjusted for inflation.
+This allows us to compare prices over time while accounting
+for changes in the purchasing power of money. Throughout
+this blog, real prices are expressed in September 2026 dollars.
+:::
 
 ## Our research questions
 
-[REFINE THESE TO MATCH VISUALS]
-
 - How have real gasoline prices evolved across the United States?
-- Which states and regions have experienced the largest increases?
-- How have changes in gasoline prices affected affordability relative to earnings?
+- Which states and regions experienced the largest gasoline price increases in 2026?
+- What is the relationship between gasoline prices and unemployment, both across states and over time?
+- Do states with higher unemployment rates also face less affordable gasoline?
+
+## Data and Methodology
+
+### Data Sources
+
+Our project combines data from several sources to explore the relationship between gasoline prices and economic conditions across the United States. All datasets were scraped or downloaded on October 22, 2026.
+
+- **Gasoline prices:** We obtained daily state-level gasoline prices from the AAAGas GitHub repository, which collects prices published by the American Automobile Association (AAA). AAA's daily price estimates are based on credit card transactions, data provided by fuel retailers, and other pricing information from gasoline stations across the country [@gasprices; @aaa].
+
+- **Unemployment:** We collected monthly unemployment rates for all 50 states from the Federal Reserve Economic Data (FRED) database. These estimates are produced by the Bureau of Labor Statistics (BLS) using household surveys, employment data, and unemployment insurance records [@blsunemployment; @blslaus].
+
+- **Earnings and working hours:** We also obtained monthly data on average weekly earnings and hours worked by private-sector employees in each state through FRED. These figures are derived from BLS surveys of employers across the country [@blsearnings; @blshours; @blsces].
+
+- **Inflation:** We used the national Consumer Price Index (CPI), published by the BLS, to account for changes in the general price level over time. The CPI tracks changes in the prices of a representative selection of goods and services purchased by consumers [@blscpi; @blscpimethod].
+
+### Data Preparation
+
+Our original gasoline price dataset contained over 35,000 daily observations. We chose to focus exclusively on regular-grade gasoline, as it is the most commonly purchased grade of gasoline in the United States [@eiagrades].
+
+We calculated monthly average gasoline prices for each state and combined them with our other economic datasets by state and month.
+
+To make meaningful comparisons over time, we adjusted gasoline prices and weekly earnings for inflation, expressing both in September 2026 dollars. Throughout this blog, real gasoline prices refer to these inflation-adjusted prices.
+
+We also grouped states into four geographical regions: the Northeast, Midwest, South, and West.
+
+Our final combined dataset contains 1,100 observations and 20 variables, covering all 50 states across 22 months between November 2024 and September 2026. October 2025 was excluded because CPI data were unavailable for that month. Some months also contain incomplete daily gasoline price records, in which case we calculated averages using the available observations.
+
+### Measuring Gasoline Affordability
+
+Gasoline prices alone do not necessarily tell us how affordable gasoline is. Residents of states with higher gasoline prices may also earn higher wages.
+
+To account for differences in earnings, we created a measure of gasoline affordability based on the number of hours of work needed to purchase 15 gallons of regular gasoline. We chose a fixed quantity to allow for consistent comparisons across states and over time.
+
+We estimated hourly earnings by dividing average weekly private-sector earnings by average weekly hours worked, then divided the cost of 15 gallons by those hourly earnings.
+
+A higher value indicates that a worker earning the state's average private-sector hourly wage would need to work longer to purchase the same amount of gasoline.
+
+### Analytical Approach
+
+We approached our research questions in three ways:
+
+- **Spatial analysis:** We created interactive maps to explore geographical patterns in gasoline prices and unemployment over time. These maps cover the 48 contiguous states.
+
+- **Regional comparisons:** We calculated percentage changes in real gasoline prices and used summary statistics to examine the magnitude and variation of these changes across regions.
+
+- **Regression analysis:** We used scatterplots and linear regression to explore whether states with higher gasoline prices or less affordable gasoline also tended to have higher unemployment rates.
+
+Our analysis is primarily exploratory. We aim to identify and understand patterns in the data rather than establish causal relationships.
+
+## The evolution of gasoline prices
 
 ```{r}
 #| label: fig-national-gas-prices
@@ -89,6 +152,12 @@ combined_data |>
   theme_minimal()
 ```
 
+Historically, considerable efforts have been made by successive American administrations to keep gasoline prices low and stable. From late 2024 through much of 2025, real gasoline prices remained relatively stable at around $3.25 per gallon before trending downward to just under $3 per gallon in January 2026, the lowest average price in our dataset.
+
+However, the onset of the Iran War and the ensuing blockade of the Strait of Hormuz, a key oil shipping route, coincided with a sharp and immediate increase in gasoline prices. By mid-2026, real gasoline prices had peaked at an average of approximately $4.50 per gallon, a staggering 50% increase from the beginning of the year. As of September 2026, the final month of our dataset, gasoline prices remained elevated relative to pre-war levels.
+
+These figures represent an equally weighted average across all 50 states and therefore obscure considerable geographical variation. In the following sections, we analyze these price increases on a state-by-state basis to gain a clearer understanding of which parts of the country were hit hardest.
+
 ## Gasoline prices and unemployment across states
 
 {{< include visuals/interactive_map_final.qmd >}}
@@ -100,6 +169,17 @@ combined_data |>
 ## Gasoline prices, affordability, and unemployment
 
 {{< include visuals/scatter_regression.qmd >}}
+
+## Conclusion
+
+No state was spared from the 2026 gasoline price crisis. According to a July 2026 survey conducted by CNBC and SurveyMonkey, 63% of Americans reported living paycheck to paycheck [@paycheck2026]. Thus, a roughly 50% increase in the price of an essential good within such a short period poses considerable financial challenges to ordinary Americans, particularly those with little room in their budgets to absorb additional expenses.
+
+Our analysis, while demonstrating a clear upward trend in real gasoline prices, finds a positive relationship between gasoline prices and unemployment across states, but little indication from our maps that this relationship consistently extends to changes within states over time. Even when employing our own measure of gasoline affordability, the number of hours of work required to purchase 15 gallons of regular gasoline, we find little association between affordability and unemployment. We also find considerable geographical variation in the magnitude of the price shock, suggesting that a national increase in gasoline prices need not translate into a uniform economic burden.
+
+That we failed to identify a sustained relationship between gasoline prices and unemployment does not mean that the price shock was without broader economic consequences. Unemployment and average earnings provide only a partial picture of economic well-being. Similarly, our measure of gasoline affordability, while accounting for differences in earnings across states, does not account for differences in disposable income, gasoline consumption, or other household expenses. Further research could incorporate these factors, alongside changes in household spending and savings, to better understand how Americans have accommodated rising gasoline prices.
+
+Ultimately, while the extent of the 2026 gasoline price shock is readily apparent in our data, its broader economic consequences are considerably more difficult to quantify.
+
 
 ## Software and Resources
 

@@ -235,3 +235,4 @@ tidy(fill_model) |>
                col.names = c("Term", "Estimate", "p-value"))
 ```
 
+Our model estimates that a one-percentage-point increase in a state's unemployment rate is associated with an additional 0.01 hours, or approximately 36 seconds, of work needed to purchase 15 gallons of gasoline. Given the small estimated relationship and the high p-value (0.756), our analysis provides little evidence of a relationship between gasoline affordability and unemployment across states in September 2026.
