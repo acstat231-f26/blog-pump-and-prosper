@@ -198,7 +198,7 @@ In the figures below, each point represents a state, colored by region. Use the 
 
 In September 2026, the correlation between real gasoline prices and unemployment across states was 0.32, a moderate positive relationship. The linear model estimates that a state where gasoline costs \$1 more per gallon has an unemployment rate about 0.5 percentage points higher (CHECK THIS WITH REGRESION), on average, and explains about 10% of the variation in unemployment across states. Moving the slider shows that this pattern is consistent: the correlation was positive in every month we examined, confirming what the maps suggested. States with more expensive gasoline tend to have higher unemployment, although gasoline prices explain only a small share of the differences between states (R^2 <= 0.15).
 
-The quadratic and cubic models allow the relationship to curve rather than follow a straight line. In most months, the curved models improve the fit only slightly, as shown by their R² values being just a little higher than the linear model's. They can be more useful in some months, however, when a few states with unusually high gasoline prices, such as California, pull the straight line toward them. A curve can bend to fit these outliers while still following the pattern for the rest of the states. Because the improvement is small overall, we rely on the simpler linear model for our main interpretation, but we include the quadratic and cubic models so readers can explore these slightly closer fits for themselves.
+The quadratic and cubic models allow the relationship to curve rather than follow a straight line. In most months, the curved models improve the fit only slightly, as shown by their R² values being just a little higher than the linear model's. Once the extra terms are accounted for, the curved models actually fit worse: in September 2026, adjusted R² falls from 0.08 for the linear model to 0.06 for the quadratic and 0.04 for the cubic. They can be more useful in some months, however, when a few states with unusually high gasoline prices, such as California, pull the straight line toward them. A curve can bend to fit these outliers while still following the pattern for the rest of the states. Because the improvement is small overall, we rely on the simpler linear model for our main interpretation, but we include the quadratic and cubic models so readers can explore these slightly closer fits for themselves.
 
 ### Differences across states versus changes over time
 
@@ -222,13 +222,15 @@ These results help put the gasoline price shock in context. Real wages vary cons
 
 ## Limitations
 
-Our analysis has three main limitations that apply across the project as a whole.
+Our analysis has four main limitations that apply across the project as a whole.
 
 **We describe associations, not causes.** Each of our comparisons looks at one factor at a time. States differ in many ways that we did not measure, such as how urban they are, which industries they rely on, and their overall cost of living, and these differences may explain much of why some states have higher unemployment or higher wages. For example, California, New York, Massachusetts, and Michigan generally had higher unemployment than their neighbors even when gasoline prices were similar. Comparing changes over time helped us avoid over-reading the cross-state pattern, but it cannot isolate the effect of gasoline prices on its own.
 
 **Our time window is short.** Our data end in September 2026, only about seven months after the price shock began. Effects on jobs and wages often take longer to appear than effects on prices, so the lack of a clear change in unemployment so far does not rule out effects that show up later.
 
 **Our measures are statewide averages.** Average gasoline prices and average private-sector earnings do not tell us what any particular household experienced. They leave out public-sector workers, the self-employed, and the unemployed, as well as differences in how much people drive. Our inflation adjustment also uses a single national price index, so it does not account for differences in living costs between states, and our regional figures weight every state equally regardless of population.
+
+**Our regression models are simple and based on few observations.** Each monthly model uses only 50 states and one explanatory variable at a time, which is part of why they explain only about 10% of the variation between states. With so few points, a handful of states with unusual values, such as California, can noticeably shift the fitted line, and extra polynomial terms mostly capture noise rather than real curvature.
 
 ## Conclusion
 
