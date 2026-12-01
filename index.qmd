@@ -99,15 +99,7 @@ Our project combines data from several sources to explore the relationship betwe
 
 ### Data Preparation
 
-Our original gasoline price dataset contained over 35,000 daily observations. We chose to focus exclusively on regular-grade gasoline, as it is the most commonly purchased grade of gasoline in the United States [@eiagrades].
-
-We calculated monthly average gasoline prices for each state and combined them with our other economic datasets by state and month.
-
-To make meaningful comparisons over time, we adjusted gasoline prices and weekly earnings for inflation, expressing both in September 2026 dollars.
-
-We also grouped states into four geographical regions: the Northeast, Midwest, South, and West.
-
-Our final combined dataset contains 1,100 observations and 20 variables, covering all 50 states across 22 months between November 2024 and September 2026. October 2025 was excluded because CPI data were unavailable for that month. Some months also contain incomplete daily gasoline price records, in which case we calculated averages using the available observations.
+Our original gasoline price dataset contained over 35,000 daily observations, from which we kept only regular-grade gasoline, the most commonly purchased grade in the United States [@eiagrades]. We calculated monthly average prices for each state, using the available days in the few months with incomplete records, and joined them with our other economic datasets by state and month. To compare values over time, we adjusted gasoline prices and weekly earnings for inflation, expressing both in September 2026 dollars, and grouped states into four regions: the Northeast, Midwest, South, and West. Our final dataset contains 1,100 observations and 20 variables, covering all 50 states across 22 months from November 2024 to September 2026; October 2025 was excluded because CPI data were unavailable for that month.
 
 ### Measuring Affordability with Real Wages
 
