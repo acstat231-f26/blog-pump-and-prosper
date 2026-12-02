@@ -5,8 +5,7 @@
 library(tidyverse)
 library(plotly)
 
-# Read the state-level dataset created by
-# wrangle_data/wrangle_state_regressions_tetsuya.R, and add hover text
+# Read the state-level dataset created by wrangle_data/wrangle_state_regressions_tetsuya.R, and add hover text
 earnings_change_data <- read_csv("data/state_regression_data.csv",
                                  show_col_types = FALSE) |>
   mutate(for_hover = paste0(State, ": gas ", round(gas_change, 1),
@@ -20,7 +19,8 @@ earnings_change_data <- read_csv("data/state_regression_data.csv",
 #|   January–September 2026. The dashed line marks no change.\
 #|   Created by Tetsuya Tanaka
 
-# Subtitle numbers come from 10 * confint(lm(earnings_change ~ gas_change))
+# Subtitle numbers come from 10 * coef() and 10 * confint() of
+# lm(earnings_change ~ gas_change)
 earnings_change_plot <- ggplot(
   earnings_change_data,
   aes(x = gas_change, y = earnings_change)
@@ -33,8 +33,11 @@ earnings_change_plot <- ggplot(
   # Same x-axis as the unemployment figure so the two can be compared
   coord_cartesian(xlim = c(15, 75)) +
   labs(
-    title = paste0("Paychecks: real earnings fell in most states regardless of gas",
-                   "<br><sup>A 10-point larger gas increase → earnings change of −0.32% to +0.57% (R² = 0.01)</sup>"),
+    title = paste0(
+      "Paychecks: real earnings fell in most states, but not more where gas rose more",
+      "<br><sup>10-point larger gas increase → +0.12 pp change in ",
+      "real earnings (95% CI −0.32 to 0.57); R² = 0.01</sup>"
+    ),
     x = "Change in real gas price, Jan to Sep 2026 (%)",
     y = "Change in real weekly earnings (%)",
     color = "Region"

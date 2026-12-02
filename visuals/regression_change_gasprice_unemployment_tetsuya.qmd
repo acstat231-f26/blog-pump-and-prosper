@@ -20,7 +20,8 @@ unemp_change_data <- read_csv("data/state_regression_data.csv",
 #|   January–September 2026. The dashed line marks no change.\
 #|   Created by Tetsuya Tanaka
 
-# Subtitle numbers come from 10 * confint(lm(unemp_change ~ gas_change))
+# Subtitle numbers come from 10 * coef() and 10 * confint() of
+# lm(unemp_change ~ gas_change), i.e. per 10-point larger gas increase
 unemp_change_plot <- ggplot(
   unemp_change_data,
   aes(x = gas_change, y = unemp_change)
@@ -33,8 +34,12 @@ unemp_change_plot <- ggplot(
   # Same x-axis as the earnings figure so the two can be compared
   coord_cartesian(xlim = c(15, 75)) +
   labs(
-    title = paste0("Jobs: bigger gas price jumps did not raise unemployment more",
-                   "<br><sup>A 10-point larger gas increase → unemployment change of −0.12 to +0.11 pp (R² ≈ 0)</sup>"),
+    title = paste0(
+      "Jobs: bigger gas price jumps were not linked to bigger ",
+      "unemployment changes",
+      "<br><sup>10-point larger gas increase → −0.03 pp change in ",
+      "unemployment (95% CI −0.12 to 0.11); R² ≈ 0</sup>"
+    ),
     x = "Change in real gas price, Jan to Sep 2026 (%)",
     y = "Change in unemployment rate (pp)",
     color = "Region"
