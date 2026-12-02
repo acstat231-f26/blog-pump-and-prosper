@@ -33,14 +33,12 @@ unique_months <- sort(unique(monthly$month))
 x_limits <- range(monthly$MRA_Regular, na.rm = TRUE)
 y_limits <- range(monthly$unemployment_rate, na.rm = TRUE)
 
-# Create monthly slider for the selected regression model
+# Create monthly slider for the linear regression model
 make_regression_plot <- function(model_type) {
 
   # Select regression formula
   formulas <- list(
-    Linear = y ~ x,
-    Quadratic = y ~ x + I(x^2),
-    Cubic = y ~ x + I(x^2) + I(x^3)
+    Linear = y ~ x
   )
   model_formula <- formulas[[model_type]]
 
@@ -73,14 +71,14 @@ make_regression_plot <- function(model_type) {
       geom_point(aes(color = Region, text = for_hover_gas)) +
       coord_cartesian(xlim = x_limits, ylim = y_limits) +
       labs(
-        title = paste("Gas prices and unemployment:", model_type),
+        title = paste("Gas prices and unemployment"),
         x = "Gas price ($ per gallon, September 2026 dollars)",
         y = "Unemployment rate (%)",
         color = "Region"
       ) +
       theme_minimal()
-    
-    
+
+
 #converts ggplot into an interactive Plotly graph.
     fig <- plotly_build(ggplotly(month_plot, tooltip = "text"))
 
@@ -140,9 +138,6 @@ make_regression_plot <- function(model_type) {
 }
 ```
 
-::: {.panel-tabset}
-
-## Linear regression
 
 ```{r}
 #| label: fig-scatter-linear
@@ -152,27 +147,3 @@ make_regression_plot <- function(model_type) {
 
 make_regression_plot("Linear")
 ```
-
-## Quadratic regression
-
-```{r}
-#| label: fig-scatter-quadratic
-#| fig-cap: |
-#|   Quadratic regression of gasoline prices and unemployment rates by state and month\
-#|   Created by Tetsuya Tanaka
-
-make_regression_plot("Quadratic")
-```
-
-## Cubic regression
-
-```{r}
-#| label: fig-scatter-cubic
-#| fig-cap: |
-#|   Cubic regression of gasoline prices and unemployment rates by state and month\
-#|   Created by Tetsuya Tanaka
-
-make_regression_plot("Cubic")
-```
-
-::: 
