@@ -11,7 +11,7 @@
     "href": "index.html#contributors",
     "title": "Pump and Prosper",
     "section": "Contributors",
-    "text": "Contributors\n\n\n\n\n\n\nDeclan DuBois\n\n\n\nScraped Gas Price and Federal Reserve Data\nCoded interactive gas price summary table\nCreated visuals and formatting for Blog\n\n\n\n\n\n\nTetsuya Tanaka\n\n\n\nWrangled unemployment and labor force data and merged all datasets\nBuilt the interactive gas price–unemployment regressions (linear, quadratic, cubic)\nInterpreted the regression results and their limitations, and managed references\n\n\n\n\n\n\nZhi Heng Chen\n\n\n\nWrangled earnings and hours data and prepared the map dataset\nCreated the dual interactive map and assisted with the regression analysis\nWrote the narrative and statistical interpretation for the blog"
+    "text": "Contributors\n\n\n\n\n\n\nDeclan DuBois\n\n\n\nScraped Gas Price and Federal Reserve Data\nCoded interactive gas price summary table\nCreated visuals and formatting as well as determining its theme\nWrote first draft of the Blog\nConducted auxiliary research to inform introduction\n\n\n\n\n\n\nTetsuya Tanaka\n\n\n\nWrangled unemployment and labor force data and merged all datasets\nBuilt the interactive gas price–unemployment regressions (linear, quadratic, cubic)\nInterpreted the regression results and their limitations, and managed references\n\n\n\n\n\n\nZhi Heng Chen\n\n\n\nWrangled earnings and hours data and prepared the map dataset\nCreated the dual interactive map and assisted with the regression analysis\nWrote the narrative and statistical interpretation for the blog"
   },
   {
     "objectID": "index.html#introduction",
