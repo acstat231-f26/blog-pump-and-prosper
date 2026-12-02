@@ -152,6 +152,8 @@ Because these figures average all 50 states equally, they obscure considerable g
 
 To examine the geographical impact of the 2026 gasoline price crisis, we compare changes in real regular gasoline prices across all 50 states between January and September 2026, the period with the most substantial nationwide price increases in our dataset.
 
+{{< include visuals/region_map_tetsuya.qmd >}}
+
 {{< include visuals/table_regional_summary_declan.qmd >}}
 
 Each state is weighted equally when calculating regional averages, regardless of its population or gasoline consumption. Standard deviation (SD), measured in percentage points (pp), indicates how much price increases varied among states within each region; a smaller standard deviation indicates more uniform price changes.

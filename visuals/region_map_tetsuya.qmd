@@ -1,0 +1,30 @@
+```{r}
+#| label: setup-region-map
+#| include: false
+
+library(tidyverse)
+library(sf)
+library(plotly)
+
+# Same prepared map dataset as Zhi's maps. Region doesn't change over time,
+# so keep one month to get one row per state (DC has no region, so drop it).
+region_map_data <- readRDS("data/full_data_for_interactive_map.rds") |>
+  filter(month == as.Date("2026-09-01"), !is.na(Region))
+```
+
+```{r}
+#| label: fig-region-map
+#| fig-cap: |
+#|   U.S. Census Bureau regions used throughout this blog. Alaska and Hawaii (not shown) are in the West.\
+#|   Created by Tetsuya Tanaka
+
+region_plot <- ggplot(region_map_data,
+                      aes(geometry = geom, fill = Region,
+                          text = paste0("State: ", State,
+                                        "<br>Region: ", Region))) +
+  geom_sf(color = "white") +
+  theme_void() +
+  labs(fill = "Region")
+
+ggplotly(region_plot, tooltip = "text")
+```
