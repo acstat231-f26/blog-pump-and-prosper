@@ -140,8 +140,6 @@ make_regression_plot <- function(model_type) {
 }
 ```
 
-## Linear regression
-
 ::: {.panel-tabset}
 
 ## Linear regression

@@ -1,0 +1,45 @@
+```{r}
+#| label: setup-change-gasprice-earnings
+#| include: false
+
+library(tidyverse)
+library(plotly)
+
+# Read the state-level dataset created by
+# wrangle_data/wrangle_state_regressions_tetsuya.R, and add hover text
+earnings_change_data <- read_csv("data/state_regression_data.csv",
+                                 show_col_types = FALSE) |>
+  mutate(for_hover = paste0(State, ": gas ", round(gas_change, 1),
+                            "%, real earnings ", round(earnings_change, 1), "%"))
+```
+
+```{r}
+#| label: fig-reg-shock-wages
+#| fig-cap: |
+#|   Change in real gasoline price and change in real weekly earnings by state\
+#|   January–September 2026. The dashed line marks no change.\
+#|   Created by Tetsuya Tanaka
+
+# Subtitle numbers come from 10 * confint(lm(earnings_change ~ gas_change))
+earnings_change_plot <- ggplot(
+  earnings_change_data,
+  aes(x = gas_change, y = earnings_change)
+) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
+  # Confidence band (no outline), then the fitted line
+  geom_smooth(method = "lm", formula = y ~ x, color = NA, fill = "gray80") +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = "gray30") +
+  geom_point(aes(color = Region, text = for_hover)) +
+  # Same x-axis as the unemployment figure so the two can be compared
+  coord_cartesian(xlim = c(15, 75)) +
+  labs(
+    title = paste0("Paychecks: real earnings fell in most states regardless of gas",
+                   "<br><sup>A 10-point larger gas increase → earnings change of −0.32% to +0.57% (R² = 0.01)</sup>"),
+    x = "Change in real gas price, Jan to Sep 2026 (%)",
+    y = "Change in real weekly earnings (%)",
+    color = "Region"
+  ) +
+  theme_minimal()
+
+ggplotly(earnings_change_plot, tooltip = "text")
+```
