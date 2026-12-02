@@ -34,7 +34,9 @@ When the Iran War began in early 2026, gasoline prices across the United States 
 
 - Scraped Gas Price and Federal Reserve Data
 - Coded interactive gas price summary table
-- Created visuals and formatting for Blog
+- Created visuals and formatting as well as determining its theme
+- Wrote first draft of the Blog
+- Conducted auxiliary research to inform introduction
 
 :::
 
