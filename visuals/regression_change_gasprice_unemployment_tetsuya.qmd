@@ -37,7 +37,7 @@ unemp_change_plot <- ggplot(
     title = paste0(
       "Jobs: bigger gas price jumps were not linked to bigger ",
       "unemployment changes",
-      "<br><sup>10-point larger gas increase → −0.03 pp change in ",
+      "<br><sup>10-point larger gas increase → approximately 0 pp change in ",
       "unemployment (95% CI −0.12 to 0.11); R² ≈ 0</sup>"
     ),
     x = "Change in real gas price, Jan to Sep 2026 (%)",

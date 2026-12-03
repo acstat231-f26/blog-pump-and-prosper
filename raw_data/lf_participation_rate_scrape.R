@@ -1,6 +1,8 @@
-
-# Scrape monthly labor force participation rates for all 50 states
-# Source: BLS data published through FRED
+# Author: Declan DuBois
+# Run from the raw_data/ directory.
+# Original data acquisition: October 22, 2026.
+# Saved CSVs preserve the data available on that date;
+# rerunning this script downloads the latest available data.
 
 library(tidyverse)
 
@@ -25,6 +27,9 @@ n_iter <- length(states)
 for (i in 1:n_iter) {
   
   # Identify the state and its FRED series
+  # FRED identifies states using two-digit FIPS codes.
+  # sprintf() pads single-digit codes with a leading zero
+  # so they match the required series ID format.
   state <- states[i]
   state_code <- sprintf("%02d", fips[i])
   series_id <- paste0("LBSNSA", state_code)

@@ -22,7 +22,7 @@ combined_data <- read_csv(
 
 ## Abstract
 
-When the Iran War began in early 2026, gasoline prices across the United States rose by about 50%. Using data for all 50 states from November 2024 to September 2026, we examined whether this shock stayed at the pump or spilled over into jobs and paychecks. Prices rose in every state, with the largest average increase in the Midwest and the smallest in the Northeast. States with more expensive gasoline tended to have slightly higher unemployment, but this link was weak and depended heavily on California, and states where prices rose the most did not see unemployment rise any faster. Real weekly earnings fell in most states, but not by more where gasoline prices rose more.
+When the Iran War began in early 2026, gasoline prices across the United States rose by about 50%. Using data for all 50 states from November 2024 to September 2026, we examined whether this shock stayed at the pump or spilled over into jobs and paychecks. Prices rose in every state, with the largest average increase in the Midwest and the smallest in the Northeast. States with more expensive gasoline tended to have slightly higher unemployment, but this link was weak and was partly influenced by California, and states where prices rose the most did not see unemployment rise any faster. Real weekly earnings fell in most states, but not by more where gasoline prices rose more.
 
 ## Contributors
 
@@ -45,8 +45,9 @@ When the Iran War began in early 2026, gasoline prices across the United States 
 ![Tetsuya Tanaka](images/tetsuyapump.png){width=70%}
 
 - Wrangled unemployment and labor force data and merged all datasets
-- Built the interactive gas price–unemployment regressions (linear, quadratic, cubic)
+- Built the interactive gas price–unemployment regressions.
 - Interpreted the regression results and their limitations, and managed references
+- Proofread and revised Blog text for concision 
 
 :::
 
@@ -56,7 +57,7 @@ When the Iran War began in early 2026, gasoline prices across the United States 
 
 - Wrangled earnings and hours data and prepared the map dataset
 - Created the dual interactive map and assisted with the regression analysis
-- Wrote the narrative and statistical interpretation for the blog
+- Wrote substantial portions of the blog body text as well as conducting extensive textual revisions. 
 
 :::
 
@@ -105,7 +106,7 @@ Our project combines data from several sources to explore the relationship betwe
 
 Our original gasoline price dataset contained over 35,000 daily observations, from which we kept only regular-grade gasoline, the most commonly purchased grade in the United States [@eiagrades]. We calculated monthly average prices for each state, using the available days in the few months with incomplete records, and joined them with our other economic datasets by state and month. To compare values over time, we adjusted gasoline prices and weekly earnings for inflation, expressing both in September 2026 dollars, and grouped states into four regions: the Northeast, Midwest, South, and West. Our final dataset contains 1,100 observations and 20 variables, covering all 50 states across 22 months from November 2024 to September 2026; October 2025 was excluded because CPI data were unavailable for that month.
 
-### Measuring affordability with real wages
+### Measuring purchasing power with real earnings
 
 Prices only tell half of the affordability story; the other half is what people earn. To capture overall affordability, we use average real weekly earnings (real wages) of private-sector employees in each state. Because these earnings are adjusted for inflation, they reflect how much workers can actually buy with their paychecks, whether that is gasoline, groceries, or rent. Comparing changes in real wages with changes in gasoline prices allows us to see whether workers in states where gasoline rose more also lost more purchasing power.
 
@@ -144,7 +145,7 @@ combined_data |>
   theme_minimal()
 ```
 
-From late 2024 through much of 2025, real gasoline prices remained relatively stable at around \$3.25 per gallon before trending downward to just under \$3 per gallon in January 2026, the lowest average price in our dataset (@fig-national-gas-prices). However, the onset of the Iran War and the ensuing blockade of the Strait of Hormuz, a key oil shipping route, coincided with a sharp increase in gasoline prices. By mid-2026, real gasoline prices had peaked at approximately \$4.50 per gallon, a 50% increase from the beginning of the year, and remained close to that peak through September 2026.
+From late 2024 through much of 2025, real gasoline prices remained relatively stable at around \$3.25 per gallon before trending downward to just under \$3 per gallon in January 2026, the lowest average price in our dataset (@fig-national-gas-prices). However, the onset of the Iran War and the ensuing blockade of the Strait of Hormuz, a key oil shipping route, coincided with a sharp increase in gasoline prices [@dallasfed2026]. By mid-2026, real gasoline prices had peaked at approximately \$4.50 per gallon, over a 50% increase from the beginning of the year, and remained close to that peak through September 2026.
 
 Because these figures average all 50 states equally, they obscure considerable geographical variation. In the following sections, we analyze these increases state by state to understand which parts of the country were hit hardest.
 
@@ -196,11 +197,11 @@ The relationship was slightly weaker in the other three regions. The Midwest had
 
 ### Measuring the relationship
 
-While the maps suggest a positive relationship between gasoline prices and unemployment, visual comparisons alone cannot measure its strength. To quantify it, we fitted a linear regression of each state's unemployment rate on its real gasoline price, separately for each month. In the figure below, each point represents a state, colored by region. The gray line shows the fitted model, and the shaded band shows its uncertainty. Use the slider to explore different months and to see how strong the relationship is compared with the patterns on the maps (@fig-interactive-state-maps).
+While the maps suggest a positive relationship between gasoline prices and unemployment, visual comparisons alone cannot measure its strength. To quantify it, we fitted a linear regression of each state's unemployment rate on its real gasoline price, separately for each month [@rstats; @geomsmooth]. In the figure below, each point represents a state, colored by region. The gray line shows the fitted model, and the shaded band shows its uncertainty. Use the slider to explore different months and to see how strong the relationship is compared with the patterns on the maps (@fig-interactive-state-maps).
 
 {{< include visuals/regressions_gasprice_unemployment_tetsuya.qmd >}}
 
-The regressions show a positive correlation between gasoline prices and unemployment across states in every month of our analysis. The correlation coefficients are small to moderate, so the relationship is weak: gasoline prices explain only a small share of the differences in unemployment between states. Still, because the relationship is positive in every month, it is unlikely to be a one-off result, and it suggests that states with higher real gasoline prices generally tend to have higher unemployment rates. This is an
+The regressions show a positive correlation between gasoline prices and unemployment across states in every month of our analysis. The correlation coefficients are small to moderate, so the relationship is weak: gasoline prices explain only a small share of the differences in unemployment between states. Still, because the relationship is positive in every month, it is unlikely to be a one-off result, and it suggests that states with higher real gasoline prices generally tend to have higher unemployment rates. 
 
 
 ### Differences across states versus changes over time
@@ -209,17 +210,17 @@ The comparisons above look at differences *between* states. Here we ask a differ
 
 {{< include visuals/regression_change_gasprice_unemployment_tetsuya.qmd >}}
 
-Two findings stand out. First, real gasoline prices rose in every state, while unemployment fell in most of them. Second, the relationship between the two changes is essentially zero. A 10 percentage point larger increase in real gasoline prices was associated with a change in the unemployment rate of only -0.01 percentage points, and this is not statistically distinguishable from zero (95% CI: -0.12 to 0.11). In other words, states where gasoline became much more expensive did not see unemployment rise any faster than states where it rose less, although there seems to be a systematic downward shift in unemployment across states.
+Two findings stand out. First, real gasoline prices rose in every state, while unemployment fell in most of them. Second, the relationship between the two changes is essentially zero.A 10-percentage-point larger increase in real gasoline prices was associated with virtually no change in unemployment (95% confidence interval: −0.12 to 0.11 percentage points). In other words, states where gasoline became much more expensive did not see unemployment rise any faster than states where it rose less, although there seems to be a systematic downward shift in unemployment across states.
 
-While these findings may seem contradictory, even paradoxical, they do not actually conflict. The cross-state pattern above showed that states with higher gasoline prices tended to have higher unemployment (@fig-scatter-linear). But states can naturally have both expensive gas and high unemployment for long-standing reasons. These differences existed before 2026, so they show up whenever we compare states. When we instead look at how much gas prices and unemployment changed during 2026, the link disappears. States hit hardest by the price spike did not see unemployment rise any faster, at least within our seven-month window.
+While these findings may seem contradictory, even paradoxical, they do not actually conflict. The cross-state pattern above showed that states with higher gasoline prices tended to have higher unemployment (@fig-scatter-linear). But states can naturally have both expensive gas and high unemployment for long-standing reasons. These differences existed before 2026, so they show up whenever we compare states. When we instead look at how much gas prices and unemployment changed during 2026, the link disappears. States hit hardest by the price spike did not see unemployment rise any faster, at least between January and September 2026.
 
 ## Gasoline prices and paychecks
 
-Another important consideration in welfare analysis is how gasoline prices affected real wages. If unemployment had risen but wages have also rose, that would suggest a transfer of income: some people lose their jobs, while those who remain employed earn more. To examine this, we ran another regression relating the percentage change in real gasoline prices between January and September 2026 to the percentage change in real weekly earnings.
+Another important consideration is whether workers' earnings kept pace with rising prices. To examine this, we ran a regression relating the percentage change in real gasoline prices between January and September 2026 to the percentage change in real weekly earnings.
 
 {{< include visuals/regression_change_gasprice_earnings_tetsuya.qmd >}}
 
-The regression above shows a similar pattern. On average, states saw a 2% drop in real weekly earnings. However, as in the previous section, there is no statistically significant relationship between the change in real gasoline prices and the change in real weekly earnings (95% CI: -0.32 to 0.57). In other words, how much gasoline prices rose in a state had essentially no relationship with how much its workers' weekly earnings changed. Economically, this suggests that the earnings decline was widespread rather than concentrated in the states hit hardest by the price spike, and that employers did not raise pay to offset the higher cost of living.
+The regression above shows a similar pattern. On average, states saw a 2% drop in real weekly earnings. However, as in the previous section, there is no statistically significant relationship between the change in real gasoline prices and the change in real weekly earnings (95% CI: -0.32 to 0.57). In other words, how much gasoline prices rose in a state had essentially no relationship with how much its workers' weekly earnings changed. Economically, this suggests that the earnings decline was widespread rather than concentrated in the states hit hardest by the price spike.
 
 ## Conclusion
 
@@ -227,7 +228,7 @@ No state was spared from the 2026 gasoline price crisis. According to a July 202
 
 Our analysis shows a clear rise in real gasoline prices during 2026 that varied by region, with the Midwest seeing the largest average increase and the Northeast the smallest and most uniform. Across states, higher gasoline prices were weakly associated with higher unemployment in every month we examined. However, when we compared changes during the price shock, that pattern disappeared. States where gasoline prices rose the most did not see unemployment rise any faster, and real weekly earnings fell in most states regardless of how much gasoline prices rose.
 
-Taken together, these results suggest that gasoline prices and unemployment are linked across states mainly because of long-standing differences between states, rather than because one drives the other. Region may be part of the explanation: the West had some of the highest gasoline prices and relatively high unemployment, while the Midwest had low values for both. But we did not test region or any other confounding factor directly, so this remains a hypothesis rather than a finding.
+Taken together, these results suggest that the relationship between gasoline prices and unemployment across states may reflect long-standing differences between states, rather than a direct relationship between the two variables. Region may be part of the explanation: the West had some of the highest gasoline prices and relatively high unemployment, while the Midwest had low values for both. But we did not test region or any other confounding factor directly, so this remains a hypothesis rather than a finding.
 
 These findings do not mean the price shock was without broader consequences. Unemployment and average earnings offer only a partial picture of economic well-being, and neither captures differences in disposable income, gasoline consumption, or other household expenses. Further research could incorporate these factors, alongside changes in household spending and savings, to better understand how Americans have adapted to rising gasoline prices.
 
@@ -237,7 +238,7 @@ Ultimately, while the extent of the 2026 gasoline price shock is readily apparen
 
 Our analysis has three main limitations that apply across the project as a whole.
 
-**Our measures are simple statewide averages.** We weight every state equally rather than by population, so a small state counts as much as a large one. This means our analysis may not accurately represent how most Americans experienced the price shock, and the averages say little about what any particular household went through. Our earnings data also leave out public-sector workers, the self-employed, and the unemployed, and they are not seasonally adjusted, so part of the January-to-September change may reflect normal seasonal (cyclical) patterns. In addition, we adjust for inflation with a single national price index, which ignores differences in living costs between states.
+**Our measures are simple statewide averages.** We weight every state equally rather than by population, so a small state counts as much as a large one. This means our analysis may not accurately represent how most Americans experienced the price shock, and the averages say little about what any particular household went through. Our earnings data also leave out public-sector workers, the self-employed, and the unemployed, and they are not seasonally adjusted, so part of the January-to-September change may reflect normal seasonal patterns. In addition, we adjust for inflation with a single national price index, which ignores differences in living costs between states.
 
 **We describe associations, not causes.** Each comparison looks at one factor at a time, and states differ in many ways we did not measure, such as how urban they are, which industries they rely on, and their cost of living. Comparing changes over time helped us avoid over-reading the cross-state pattern, but it cannot isolate the effect of gasoline prices on its own.
 
@@ -247,9 +248,9 @@ Our analysis has three main limitations that apply across the project as a whole
 
 Our approach to data wrangling, statistical analysis, and visualization draws upon the methods introduced in *Modern Data Science with R* [@mdsr].
 
-Data wrangling and analysis were conducted in R using tidyverse. Visualizations were developed using ggplot2, plotly, sf, and maps. Interactive tables were constructed using DT.
+Data wrangling and analysis were conducted in R using tidyverse [@tidyverse]. Visualizations were developed using ggplot2 [@stat33bggplot], plotly [@plotly; @plotlyscatter], sf [@sf], and maps [@maps]. Interactive tables were constructed using DT [@dt].
 
-The website was developed using Quarto.
+The website was developed using Quarto [@quartohtml; @quartothemes; @quartonav].
 
 ## References
 

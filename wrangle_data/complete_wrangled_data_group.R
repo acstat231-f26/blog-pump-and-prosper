@@ -103,6 +103,9 @@ gas_raw <- read_csv(file.path(raw_dir, "MasterGas.csv"),
 gas_cleaned <- gas_raw |>
   mutate(
     Date = as.Date(Date),
+    # Raw prices contain dollar signs and are stored as text.
+    # across() applies parse_number() to all four fuel grades,
+    # making them numeric so that averages can be calculated.
     across(
       c(Regular, Mid.Grade, Premium, Diesel),
       parse_number))
@@ -114,6 +117,9 @@ gas_cleaned <- gas_raw |>
 
 gas_price_averages <- gas_cleaned |>
   mutate(
+    # Assign each daily observation to the first day of its
+    # month so daily gas prices can be aggregated and joined
+    # to the monthly economic datasets.
     month = floor_date(
       Date,
       unit = "month")) |>
@@ -137,7 +143,11 @@ CPI_cleaned <- CPI |>
 gas_cpi <- gas_price_averages |>
   left_join(CPI_cleaned, by = c("month" = "Date"))
 
-# Calculate inflation-adjusted prices
+# Convert historical prices into September 2026 dollars.
+# Dividing the base-period CPI by the observation's CPI
+# gives the factor needed to adjust for inflation.
+# MNA denotes monthly nominal average;
+# MRA denotes monthly real average.
 gas_real <- gas_cpi |>
   mutate(
     MRA_Regular = MNA_Regular * (CPI_base / CPIAUCNS),

@@ -41,12 +41,23 @@ datatable(
     "End Price",
     "% Change"
   ),
+# Display ten comparisons at a time to avoid overwhelming
+# the reader with all 11,550 rows.
+# Disable filtering on percentage change, while retaining
+# filters on the underlying starting and ending prices.
+# DataTables uses zero-based column indexing:
+# 0 = State, 2 = Start Month, 3 = End Month,
+# and 6 = Percentage Change.
   options = list(
     pageLength = 10,
     columnDefs = list(
       list(targets = 6, searchable = FALSE)
     ),
     order = list(
+# Hierarchical sorting:
+# first sort by start month in ascending order,
+# then by end month in descending order,
+# and finally alphabetically by state.
       list(2, "asc"),
       list(3, "desc"),
       list(0, "asc")
@@ -54,10 +65,14 @@ datatable(
   )
 ) |>
   formatCurrency(
+# Format prices to two decimal places without changing
+# the underlying numeric values used for sorting.
     c("start_price", "end_price"),
     digits = 2
   ) |>
   formatPercentage(
+# Convert the stored proportional change into a
+# human-readable percentage for display.
     "pct_change",
     digits = 2
   )

@@ -45,6 +45,16 @@ end <- gas |>
 
 # Generate all chronological month pairs and calculate the
 # proportional change in inflation-adjusted gasoline prices.
+
+
+# Each state appears once for every available month in
+# both tables. A many-to-many join intentionally pairs
+# every possible starting month with every ending month.
+#
+# Filtering afterward removes same-month comparisons
+# and comparisons where the end precedes the start.
+# With 22 months, this leaves 231 comparisons per state,
+# or 11,550 comparisons across all 50 states.
 comparison <- start |>
   inner_join(
     end,
@@ -53,6 +63,9 @@ comparison <- start |>
   ) |>
   filter(start_month < end_month) |>
   mutate(
+    # Store proportional changes rather than multiplying by
+    # 100 here, because DT's formatPercentage() performs
+    # that conversion when displaying the table.
     pct_change = (end_price - start_price) / start_price,
     start_month = format(start_month, "%Y-%m"),
     end_month = format(end_month, "%Y-%m")

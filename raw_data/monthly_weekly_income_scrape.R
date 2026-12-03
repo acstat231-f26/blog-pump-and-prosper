@@ -1,6 +1,8 @@
-
-# Scrape monthly average weekly earnings for all 50 states
-# Source: BLS data published through FRED
+# Author: Declan DuBois
+# Run from the raw_data/ directory.
+# Original data acquisition: October 22, 2026.
+# Saved CSVs preserve the data available on that date;
+# rerunning this script downloads the latest available data.
 
 library(tidyverse)
 
@@ -25,8 +27,15 @@ n_iter <- length(states)
 for (i in 1:n_iter) {
   
   # Identify the state and its FRED series
+  # FRED identifies states using two-digit FIPS codes.
+  # sprintf() pads single-digit codes with a leading zero
+  # so they match the required series ID format.
   state <- states[i]
   state_code <- sprintf("%02d", fips[i])
+  # The series ID consists of a fixed prefix and suffix,
+  # with the state-specific FIPS code inserted between them.
+  # This lets one loop retrieve the same economic variable
+  # for all 50 states without manually specifying 50 URLs.
   series_id <- paste0("SMU", state_code, "000000500000011")
   
   # Construct the download URL

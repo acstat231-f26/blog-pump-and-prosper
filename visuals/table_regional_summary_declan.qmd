@@ -4,6 +4,7 @@
 
 
 library(tidyverse)
+library(kableExtra)
 
 # Import the prepared comparison dataset.
 comparison <- read_csv(
@@ -19,7 +20,7 @@ comparison <- read_csv(
 
 ```{r}
 #| label: tbl-regional-summary
-#| fig-cap: |
+#| tbl-cap: |
 #|  Regional changes in real regular gasoline prices\
 #|  January–September 2026\
 #|  Created by Declan DuBois
@@ -28,11 +29,16 @@ comparison <- read_csv(
 # within each geographical region during 2026.
 comparison |>
   filter(
+# Restrict the comparison dataset to one observation per
+# state, measuring the change from January to September.
+# This prevents states from being counted multiple times.
     start_month == "2026-01",
     end_month == "2026-09"
   ) |>
   group_by(Region) |>
   summarise(
+# Give each state equal weight within its region.
+# Multiply proportions by 100 for percentage units.
     Mean = mean(pct_change) * 100,
     Median = median(pct_change) * 100,
     SD = sd(pct_change) * 100,
@@ -40,7 +46,7 @@ comparison |>
     Max = max(pct_change) * 100,
     .groups = "drop"
   ) |>
-  knitr::kable(
+  kable(
     digits = 2,
     col.names = c(
       "Region", "Mean (%)", "Median (%)",

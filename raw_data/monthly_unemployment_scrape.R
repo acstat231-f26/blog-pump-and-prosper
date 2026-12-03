@@ -1,5 +1,8 @@
-# Scrape monthly unemployment data for all 50 states
-# Source: BLS data published through FRED
+# Author: Declan DuBois
+# Run from the raw_data/ directory.
+# Original data acquisition: October 22, 2026.
+# Saved CSVs preserve the data available on that date;
+# rerunning this script downloads the latest available data.
 
 library(tidyverse)
 
