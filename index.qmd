@@ -193,7 +193,7 @@ Across the country, states with higher gasoline prices also tended to have highe
 
 The relationship was particularly noticeable in the West, where California, Oregon, and Washington consistently had some of the highest gasoline prices and relatively high unemployment. These three states also showed the largest month-to-month fluctuations over the period. Over the full period, they averaged approximately \$4.68 per gallon and 5.1% unemployment, compared with national averages of approximately \$3.46 per gallon and 3.9% unemployment. California stood out in particular, averaging approximately \$5.11 per gallon and 5.4% unemployment, the highest averages among the states for both measures.
 
-The relationship was slightly weaker in the other three regions. The Midwest had relatively cheap gasoline and the lowest unemployment of any region, averaging around 3.6%, and it also fluctuated the least from month to month. The Northeast had noticeably higher gasoline prices and unemployment than the Midwest and South, and its fluctuations were slightly larger than the Midwest's. The South fell in between the Midwest and the Northeast (figuratively not geographically) on both measures.
+The relationship was slightly weaker in the other three regions. The Midwest had relatively cheap gasoline and the lowest unemployment of any region, averaging around 3.6%, and it also fluctuated the least from month to month. The Northeast had noticeably higher gasoline prices and unemployment than the Midwest and South, and its fluctuations were slightly larger than the Midwest's. The South had the lowest average gasoline prices and unemployment similar to the Northeast's, with slightly less fluctuation.
 
 ### Measuring the relationship
 
@@ -210,7 +210,7 @@ The comparisons above look at differences *between* states. Here we ask a differ
 
 {{< include visuals/regression_change_gasprice_unemployment_tetsuya.qmd >}}
 
-Two findings stand out. First, real gasoline prices rose in every state, while unemployment fell in most of them. Second, the relationship between the two changes is essentially zero.A 10-percentage-point larger increase in real gasoline prices was associated with virtually no change in unemployment (95% confidence interval: −0.12 to 0.11 percentage points). In other words, states where gasoline became much more expensive did not see unemployment rise any faster than states where it rose less, although there seems to be a systematic downward shift in unemployment across states.
+Two findings stand out. First, real gasoline prices rose in every state, while unemployment fell in most of them. Second, the relationship between the two changes is essentially zero. A 10-percentage-point larger increase in real gasoline prices was associated with virtually no change in unemployment (95% confidence interval: −0.12 to 0.11 percentage points). In other words, states where gasoline became much more expensive did not see unemployment rise any faster than states where it rose less, although there seems to be a systematic downward shift in unemployment across states.
 
 While these findings may seem contradictory, even paradoxical, they do not actually conflict. The cross-state pattern above showed that states with higher gasoline prices tended to have higher unemployment (@fig-scatter-linear). But states can naturally have both expensive gas and high unemployment for long-standing reasons. These differences existed before 2026, so they show up whenever we compare states. When we instead look at how much gas prices and unemployment changed during 2026, the link disappears. States hit hardest by the price spike did not see unemployment rise any faster, at least between January and September 2026.
 
@@ -220,7 +220,7 @@ Another important consideration is whether workers' earnings kept pace with risi
 
 {{< include visuals/regression_change_gasprice_earnings_tetsuya.qmd >}}
 
-The regression above shows a similar pattern. On average, states saw a 2% drop in real weekly earnings. However, as in the previous section, there is no statistically significant relationship between the change in real gasoline prices and the change in real weekly earnings (95% CI: -0.32 to 0.57). In other words, how much gasoline prices rose in a state had essentially no relationship with how much its workers' weekly earnings changed. Economically, this suggests that the earnings decline was widespread rather than concentrated in the states hit hardest by the price spike.
+The regression above shows a similar pattern. On average, states saw a 1.6% decline in real weekly earnings, but, as in the previous section, the relationship between changes in real gasoline prices and changes in real weekly earnings is not statistically significant. A 10-percentage-point larger increase in real gasoline prices is associated with a 0.125-percentage-point increase in real weekly earnings (95% CI: -0.32 to 0.57), and because the interval includes zero, the estimate is not statistically distinguishable from no relationship. Economically, this suggests the earnings decline was broad-based rather than concentrated in the states hit hardest by the price spike.
 
 ## Conclusion
 

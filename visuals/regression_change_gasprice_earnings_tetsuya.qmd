@@ -34,7 +34,7 @@ earnings_change_plot <- ggplot(
   coord_cartesian(xlim = c(15, 75)) +
   labs(
     title = paste0(
-      "Paychecks: real earnings fell in most states, but not more where gas rose more",
+      "Gas Prices and Paychecks",
       "<br><sup>10-point larger gas increase → +0.12 pp change in ",
       "real earnings (95% CI −0.32 to 0.57); R² = 0.01</sup>"
     ),
