@@ -2,66 +2,70 @@
 #| label: setup-scatter
 #| include: false
 
-#importing the library
+# Libraries
 library(tidyverse)
 library(plotly)
 library(broom)
 
-#read our file files
+# Read the combined dataset created by the wrangling script
 combined_data <- read_csv("data/combined_data.csv",
                           show_col_types = FALSE) |>
   mutate(month = as.Date(month))
 
-#creating our default dataset
+# September 2026 data with hover text about fill-up hours
 sept <- combined_data |>
   filter(month == as.Date("2026-09-01")) |>
   mutate(for_hover = paste0(State, ": ", unemployment_rate,
                             "% unemployment, ",
                             round(hours_per_fillup, 1), " hours"))
 
-#here we are trying to show the hover text that we would put in
+# Monthly data with hover text (state, gas price, unemployment).
 monthly <- combined_data |>
   filter(month >= as.Date("2024-12-01")) |>
   mutate(for_hover_gas = paste0(State, ": $", round(MRA_Regular, 2),
                                 "/gallon, ", unemployment_rate,
                                 "% unemployment"))
 
-#sort out the unique months
+# All months in the data, in order; one slider step per month
 unique_months <- sort(unique(monthly$month))
 
-#find the range of the axis so that we can ensure the color consistency later
+# Fixed axis ranges, so the points are comparable as the slider moves
 x_limits <- range(monthly$MRA_Regular, na.rm = TRUE)
 y_limits <- range(monthly$unemployment_rate, na.rm = TRUE)
 
-# Create monthly slider for the linear regression model
+# Builds the scatterplot with a monthly slider for the chosen model.`
 make_regression_plot <- function(model_type) {
 
-  # Select regression formula
+  # Regression formula for the chosen model, written in terms of x and y
+  # so geom_smooth() can use it directly
   formulas <- list(
     Linear = y ~ x
   )
   model_formula <- formulas[[model_type]]
 
-  plotly_plots <- list() #empty list to store the plots
+  plotly_plots <- list() # empty list to store one plot per month
 
-  #repeat once for each month
+  # Repeat once for each month
   for (i in seq_along(unique_months)) {
-    month_data <- monthly |> filter(month == unique_months[i]) #this current month on the loop
+    month_data <- monthly |> filter(month == unique_months[i]) # this month's 50 states
 
-    # Fit the model and calculate R-squared
+    # Fit the model to this month's data. update() swaps y for
+    # unemployment_rate, and rename() calls the gas price x, so this is
+    # lm(unemployment_rate ~ gas price), the same line geom_smooth() draws.
     model <- lm(
       update(model_formula, unemployment_rate ~ .),
       data = month_data |> rename(x = MRA_Regular)
     )
-    #calculate hte rsquare from the prevoius model
+    # R-squared: share of the differences in unemployment between states
+    # that gas prices explain
     r_squared <- round(summary(model)$r.squared, 3)
 
-    #calculate the correlation coefficient between gas price and unemployment
+    # Correlation coefficient between gas price and unemployment (-1 to 1)
     correlation <- round(cor(month_data$MRA_Regular,
                              month_data$unemployment_rate,
                              use = "complete.obs"), 3)
 
-    #creates the actual scatterplot
+    # Scatterplot for this month: fitted line with its 95% confidence band,
     month_plot <- ggplot(
       month_data,
       aes(x = MRA_Regular, y = unemployment_rate)
@@ -79,14 +83,14 @@ make_regression_plot <- function(model_type) {
       theme_minimal()
 
 
-#converts ggplot into an interactive Plotly graph.
+    # Convert the ggplot into an interactive Plotly graph
     fig <- plotly_build(ggplotly(month_plot, tooltip = "text"))
 
-    # Add R-squared as a trace so it updates with the slider
+    # Add the correlation and R-squared as a text trace in the top-left
     fig <- add_trace(
       fig,
-      x = x_limits[1] + 0.05 * diff(x_limits), #placement of the positin
-      y = y_limits[2] - 0.08 * diff(y_limits), #placement of the position
+      x = x_limits[1] + 0.05 * diff(x_limits), # 5% in from the left edge
+      y = y_limits[2] - 0.08 * diff(y_limits), # 8% down from the top edge
       type = "scatter", mode = "text",
       text = paste0("Correlation = ", correlation, "<br>R² = ", r_squared),
       textposition = "middle right",
@@ -97,7 +101,8 @@ make_regression_plot <- function(model_type) {
     plotly_plots[[i]] <- plotly_build(fig)
   }
 
-  # Combine every month's traces
+  # Each month's plot is made of several "traces" We put every month's traces into one
+  # figure and record which month each trace came from
   all_traces <- list()
   trace_month <- c()
 
@@ -107,17 +112,18 @@ make_regression_plot <- function(model_type) {
     trace_month <- c(trace_month, rep(i, length(month_traces)))
   }
 
-  # Start on September 2026
+  # Start on September 2026: only its traces are visible at first
   last <- which(unique_months == as.Date("2026-09-01"))
 
   for (j in seq_along(all_traces)) {
     all_traces[[j]]$visible <- trace_month[j] == last
   }
 
+  # Use September's layout , then add every month's traces
   combined <- plotly_plots[[last]]
   combined$x$data <- all_traces
 
-  # Monthly slider
+  # One slider step per month: restyle shows that month's tracesand hides all the others
   tickers <- list()
   for (i in seq_along(unique_months)) {
     tickers[[i]] <- list(
@@ -127,6 +133,7 @@ make_regression_plot <- function(model_type) {
     )
   }
 
+  # Attach the slider. Plotly counts steps from 0, so September 2026
   combined$x$layout$sliders <- list(
     list(active = last - 1,
          currentvalue = list(prefix = "Month: "),
